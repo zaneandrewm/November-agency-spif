@@ -742,6 +742,8 @@ textarea{width:100%;min-height:96px;resize:vertical}
 
 .scene .replay{top:auto!important;bottom:16px!important;left:20px!important;right:auto!important}
 @media (max-width:640px){.days12{grid-template-columns:repeat(2,minmax(0,1fr))}.dayc{padding:10px 11px}.dayc b{font-size:14px}.dayc p{font-size:12px}}
+
+.dayc.pipe{border-top:4px solid #7a5af8}.dayc.close{border-top:4px solid #e9a812}
 </style>
 
 <div class="wrap">
@@ -862,14 +864,14 @@ textarea{width:100%;min-height:96px;resize:vertical}
       </div>
       <h3 class="pgh">12 Days of Christmas <span>Dec 7 to Dec 22 · plus a team finale</span></h3>
       <div class="prizes two">
-        <div class="pz stub"><div class="lab">Every business day · 12 winners</div><div class="amt">$100</div><div class="sm">Hit the day's challenge and you are in the hat. One random winner each day.</div></div>
+        <div class="pz stub"><div class="lab">Every business day · 12 winners</div><div class="amt">$100</div><div class="sm">Pipe days: most MRR created. Close days: most closed-won. One win per rep.</div></div>
         <div class="pz grand stub"><div class="lab">Team finale</div><div class="amt">$400</div><div class="sm">The team with the most closed-won in December.</div></div>
       </div>
     </section>
 
     <section class="sec" id="twelveSec" aria-labelledby="hTwelve">
       <h2 id="hTwelve">12 Days of Christmas</h2>
-      <p class="sub">One challenge each business day. Everyone who completes it goes in the hat, and one random winner takes $100. Winners show up here the same day.</p>
+      <p class="sub">One contest each business day, alternating pipe days and close days. The top rep wins $100, and each rep can win once. Winners show up here the same day.</p>
       <div id="todayCh"></div>
       <div class="days12" id="days12"></div>
     </section>
@@ -974,7 +976,7 @@ textarea{width:100%;min-height:96px;resize:vertical}
       <div class="how">
         <div class="hstep s1"><span class="big" aria-hidden="true">1</span><span class="ic" aria-hidden="true">💼</span><h3>Close a deal</h3><p>Every $400 in closed-won revenue on a single deal earns 1 closed-won ticket. A $1,200 deal is 3 tickets.</p></div>
         <div class="hstep s2"><span class="big" aria-hidden="true">2</span><span class="ic" aria-hidden="true">🌊</span><h3>Create it and close it</h3><p>If the deal was created and closed in December, every $200 also earns a flow ticket. A $600 deal is 3 flow tickets, on top of its closed-won ticket.</p></div>
-        <div class="hstep s3"><span class="big" aria-hidden="true">3</span><span class="ic" aria-hidden="true">🎄</span><h3>Show up every day</h3><p>Hit the daily challenge from <b>Dec 7 to Dec 22</b> for a shot at $100. Both raffles are drawn live in the first week of January.</p></div>
+        <div class="hstep s3"><span class="big" aria-hidden="true">3</span><span class="ic" aria-hidden="true">🎄</span><h3>Show up every day</h3><p>Top the day for $100: most MRR created on pipe days, most closed-won on close days, <b>Dec 7 to Dec 22</b>. Both raffles are drawn live in the first week of January.</p></div>
       </div>
     </section>
 
@@ -1471,14 +1473,14 @@ function renderTwelve(){
   if(!L.length){box.appendChild(el("div","lb-empty","The daily challenges are posted here."));return}
   var cur=null,nxt=null;L.forEach(function(d){if(d.date===t)cur=d;if(!nxt&&d.date>t)nxt=d});
   var hero=el("div","todayc"+(cur?" live":""));
-  if(cur){var n=L.indexOf(cur)+1;hero.appendChild(el("div","tkl","Today · day "+n+" of "+L.length));hero.appendChild(el("h3",null,cur.title));hero.appendChild(el("p",null,cur.how));hero.appendChild(el("div","tw",cur.winner?"🏆 Winner: "+cur.winner:"Winner drawn at the end of the day."))}
-  else if(nxt){hero.appendChild(el("div","tkl","Up next · day "+(L.indexOf(nxt)+1)+" · "+fmtDay(nxt.date)));hero.appendChild(el("h3",null,nxt.title));hero.appendChild(el("p",null,nxt.how))}
+  if(cur){var n=L.indexOf(cur)+1;hero.appendChild(el("div","tkl","Today · day "+n+" of "+L.length));hero.appendChild(el("h3",null,(cur.kind==="pipe"?"🌱 ":cur.kind==="close"?"💰 ":"")+cur.title));hero.appendChild(el("p",null,cur.how));hero.appendChild(el("div","tw",cur.winner?"🏆 Winner: "+cur.winner:"Winner drawn at the end of the day."))}
+  else if(nxt){hero.appendChild(el("div","tkl","Up next · day "+(L.indexOf(nxt)+1)+" · "+fmtDay(nxt.date)));hero.appendChild(el("h3",null,(nxt.kind==="pipe"?"🌱 ":nxt.kind==="close"?"💰 ":"")+nxt.title));hero.appendChild(el("p",null,nxt.how))}
   else{hero.appendChild(el("div","tkl","All 12 days are done"));hero.appendChild(el("h3",null,"Thanks for showing up."));hero.appendChild(el("p",null,"Every winner is below."))}
   tc.appendChild(hero);
   L.forEach(function(d,i){
-    var c=el("div","dayc"+(d.date<t?" past":"")+(d.date===t?" today":""));
+    var c=el("div","dayc "+(d.kind||"")+(d.date<t?" past":"")+(d.date===t?" today":""));
     var hh=el("div","dh");hh.appendChild(el("span","dn","Day "+(i+1)));hh.appendChild(el("span","dd",fmtDay(d.date)));c.appendChild(hh);
-    c.appendChild(el("b",null,d.title));c.appendChild(el("p",null,d.how));
+    c.appendChild(el("b",null,(d.kind==="pipe"?"🌱 ":d.kind==="close"?"💰 ":"")+d.title));c.appendChild(el("p",null,d.how));
     c.appendChild(el("div","dw",d.winner?"🏆 "+d.winner:(d.date<t?"Winner coming soon":"$"+(d.prize||100))));
     box.appendChild(c);
   });
