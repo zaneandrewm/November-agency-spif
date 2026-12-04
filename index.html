@@ -744,6 +744,83 @@ textarea{width:100%;min-height:96px;resize:vertical}
 @media (max-width:640px){.days12{grid-template-columns:repeat(2,minmax(0,1fr))}.dayc{padding:10px 11px}.dayc b{font-size:14px}.dayc p{font-size:12px}}
 
 .dayc.pipe{border-top:4px solid #7a5af8}.dayc.close{border-top:4px solid #e9a812}
+
+/* Lumi: a soft pearl companion. Idle floats and blinks, thinking looks up and twinkles, responding smiles and glows, celebrating hops. */
+svg.lumi{display:block;overflow:visible;width:100%;height:100%}
+svg.lumi *{transform-box:fill-box;transform-origin:center}
+.lumi-happy,.lumi-spark{opacity:0}
+.lumi-eye{animation:lumiBlink 6.4s infinite}
+.lumi-eye+.lumi-eye{animation-duration:6.4s}
+.lumi[data-state="idle"] .lumi-body{animation:lumiFloat 6s ease-in-out infinite}
+.lumi[data-state="idle"] .lumi-eyes{animation:lumiGaze 12s ease-in-out infinite}
+.lumi[data-state="thinking"] .lumi-body{animation:lumiBreathe 2.4s ease-in-out infinite}
+.lumi[data-state="thinking"] .lumi-eyes{transform:translate(3px,-3.5px)}
+.lumi[data-state="thinking"] .lumi-spark{opacity:1;animation:lumiOrbit 7s linear infinite}
+.lumi[data-state="thinking"] .lumi-smile{transform:scaleX(.7)}
+.lumi[data-state="responding"] .lumi-body{animation:lumiFloat 3.2s ease-in-out infinite}
+.lumi[data-state="responding"] .lumi-smile{animation:lumiTalk .55s ease-in-out infinite alternate}
+.lumi[data-state="responding"] .lumi-shape{animation:lumiGlow 1.6s ease-in-out infinite}
+.lumi[data-state="celebrate"] .lumi-body{animation:lumiHop .95s ease-out 1}
+.lumi[data-state="celebrate"] .lumi-eyes{opacity:0}
+.lumi[data-state="celebrate"] .lumi-happy{opacity:1}
+.lumi[data-state="celebrate"] .lumi-spark{animation:lumiBurst 1.6s ease-out 1 both}
+.lumi[data-state="celebrate"] .lumi-smile{transform:scale(1.35)}
+@keyframes lumiFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-3.5px) rotate(1deg)}}
+@keyframes lumiGaze{0%,18%,100%{transform:translate(0,0)}30%,44%{transform:translate(2.2px,.6px)}58%,72%{transform:translate(-2.2px,-.4px)}}
+@keyframes lumiBlink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes lumiBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes lumiOrbit{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes lumiTalk{from{transform:scaleY(.8)}to{transform:scaleY(1.9)}}
+@keyframes lumiGlow{0%,100%{stroke:rgba(112,140,225,.5);stroke-width:1.6}50%{stroke:rgba(168,142,255,.95);stroke-width:3.2}}
+@keyframes lumiHop{0%{transform:translateY(0)}28%{transform:translateY(-11px) scale(1.04)}52%{transform:translateY(0) scale(.97)}70%{transform:translateY(-4px)}100%{transform:translateY(0)}}
+@keyframes lumiBurst{0%{opacity:0;transform:scale(.3)}25%{opacity:1}100%{opacity:0;transform:scale(1.5)}}
+@media (prefers-reduced-motion:reduce){
+  svg.lumi *,.lumi-btn,.chat-m.thinking .sk i{animation:none!important;transition:none!important}
+  .lumi[data-state="thinking"] .lumi-spark{opacity:.9}
+}
+
+/* ---- Mission control + Lumi (December visual layer) ---- */
+.mission{margin:18px 0 6px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(160deg,#0b1a40,#10285a 60%,#0b1a40);color:#eaf3fb;padding:16px 16px 0;overflow:hidden;position:relative;box-shadow:0 18px 40px -22px rgba(7,18,43,.8)}
+.mission::before{content:"";position:absolute;inset:0;background:radial-gradient(1px 1px at 12% 22%,#fff8,transparent),radial-gradient(1px 1px at 38% 70%,#fff6,transparent),radial-gradient(1.5px 1.5px at 66% 30%,#fff9,transparent),radial-gradient(1px 1px at 88% 64%,#fff7,transparent),radial-gradient(1px 1px at 78% 12%,#fff6,transparent);pointer-events:none}
+.mc-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;position:relative}
+.mc-head h2{margin:0;font-size:15px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.mc-sub{font-size:12px;opacity:.7;margin-left:auto}
+.mc-lights i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:#3ddc97;box-shadow:0 0 8px #3ddc97;animation:mcBlink 2.4s infinite}
+.mc-lights i:nth-child(2){background:#f5c04a;box-shadow:0 0 8px #f5c04a;animation-delay:.5s}.mc-lights i:nth-child(3){background:#4cd3e8;box-shadow:0 0 8px #4cd3e8;animation-delay:1s}
+@keyframes mcBlink{0%,100%{opacity:1}50%{opacity:.35}}
+.mc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px;position:relative}
+.mc-cell{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 14px;min-width:0;position:relative}
+.mc-cell.wide{grid-column:span 3}
+.mck{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.72;font-weight:600}
+.mcbig{font-size:28px;font-weight:800;letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums}.mcbig.sm{font-size:21px}
+.mcs{font-size:12.5px;opacity:.8;margin-top:4px;line-height:1.35}
+.mcrow{display:flex;gap:18px;margin-top:6px}.mcrow b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em}.mcrow small{font-size:12px;opacity:.75}
+.mcg{display:grid;grid-template-columns:84px 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center}
+.mcg svg{grid-row:1/3;width:84px;height:84px}
+.mcg .mcbg{fill:none;stroke:rgba(255,255,255,.14);stroke-width:9}
+.mcg .mcarc{fill:none;stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)}
+.mcg .mcticks line{stroke:rgba(255,255,255,.28);stroke-width:1}
+.mcg.c1{--ga:#4cd3e8;--gb:#7b8cff}.mcg.c2{--ga:#ff8ac0;--gb:#c06bff}.mcg.c3{--ga:#f5c04a;--gb:#ff8a5c}
+.mcv{grid-column:2;align-self:end}.mcv b{font-size:26px;font-weight:800;letter-spacing:-.02em}.mcv small{display:block;font-size:12px;opacity:.75}
+.mcl{grid-column:2;align-self:start;font-size:12.5px;font-weight:700;opacity:.92}
+.mc-ticker{margin:14px -16px 0;border-top:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.22);overflow:hidden;white-space:nowrap}
+.mc-tin{display:inline-flex;gap:38px;padding:8px 0;animation:mcTick 60s linear infinite;font-size:12.5px;letter-spacing:.04em;opacity:.85}
+.mc-tin span::before{content:"✦";margin-right:10px;color:#f5c04a}
+@keyframes mcTick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (max-width:900px){.mc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mc-cell.wide,#mcTix{grid-column:span 2}.mc-sub{display:none}}
+@media (max-width:480px){.mcg{grid-template-columns:64px 1fr}.mcg svg{width:64px;height:64px}.mcbig{font-size:23px}}
+/* Lumi, fixed bottom-right */
+.lumi-fab{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:30;display:flex;flex-direction:column;align-items:flex-start;gap:6px;pointer-events:none}
+.lumi-fab>*{pointer-events:auto}
+.lumi-fab .lorb{width:92px;height:92px;padding:0;border:0;background:none;cursor:pointer;border-radius:50%;filter:drop-shadow(0 8px 12px rgba(40,60,140,.45));animation:lumiWander 18s ease-in-out infinite}
+.lumi-fab .lorb:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.lumi-fab .lname{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#10285a;color:#eaf3fb;border-radius:999px;padding:3px 10px;margin-top:-8px}
+.lumi-fab.away .lorb{width:44px;height:44px;opacity:.75;animation:none}.lumi-fab.away .lname{display:none}
+.lbub{display:none;max-width:min(300px,calc(100vw - 40px));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:12px 14px;box-shadow:0 14px 30px -12px rgba(7,18,43,.5);font-size:14px;line-height:1.45}
+.lbub.on{display:block;animation:lbIn .25s ease-out}
+.lbub p{margin:0 0 8px}.lbtn button{border:0;background:none;color:var(--muted);font-size:12px;text-decoration:underline;cursor:pointer;padding:0}
+@keyframes lbIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.mc-lights i,.mc-tin,.lumi-fab .lorb{animation:none!important}.mcg .mcarc{transition:none}}
 </style>
 
 <div class="wrap">
@@ -814,6 +891,12 @@ textarea{width:100%;min-height:96px;resize:vertical}
       </div>
       <button class="btn ghost sm replay" id="replay" type="button">Replay launch</button>
       <div class="flags" id="flags" hidden></div>
+    </section>
+
+    <section class="mission" id="mission" aria-labelledby="hMission">
+      <div class="mc-head"><span class="mc-lights" aria-hidden="true"><i></i><i></i><i></i></span><h2 id="hMission">Mission control</h2><span class="mc-sub">Live, from the same numbers as every section below</span></div>
+      <div class="mc-grid" id="mcGrid"></div>
+      <div class="mc-ticker" aria-hidden="true"><div class="mc-tin"><span>Closed-won raffle · 1 ticket per $400</span><span>Flow raffle · 1 ticket per $200 on deals created and closed in December</span><span>12 Days of Christmas · Dec 7 to Dec 22</span><span>Entries close Dec 31, 11:59 PM CT</span><span>Both raffles drawn live in the first week of January</span><span>Closed-won raffle · 1 ticket per $400</span><span>Flow raffle · 1 ticket per $200 on deals created and closed in December</span><span>12 Days of Christmas · Dec 7 to Dec 22</span><span>Entries close Dec 31, 11:59 PM CT</span><span>Both raffles drawn live in the first week of January</span></div></div>
     </section>
 
     <section class="tminus stub" aria-label="Countdown to the end of the SPIF">
@@ -1513,6 +1596,127 @@ if(window.IntersectionObserver){
   new IntersectionObserver(function(es){es.forEach(function(e){var inView=e.isIntersecting;jb.dataset.mode=inView?"up":"down";jb.textContent=inView?"Back to the top ↑":"Jump to leaderboards ↓"})},{threshold:.08}).observe($("#leaderboards"));
 }
 
+/* ---------- Mission control strip + Lumi guide: presentation only. Reads the same state and helpers as the rest of the page; calculates nothing new. ---------- */
+function mcPct(a,b){return b>0?a/b*100:0}
+function mcGauge(id,label,pct,sub,color){
+  var box=document.getElementById(id);if(!box)return;
+  var arc=box.querySelector(".mcarc");
+  if(!arc){
+    box.textContent="";box.className="mc-cell mcg "+color;
+    box.innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="g'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--ga)"/><stop offset="1" stop-color="var(--gb)"/></linearGradient></defs><circle class="mcbg" cx="60" cy="60" r="48"/><circle class="mcarc" cx="60" cy="60" r="48" stroke="url(#g'+id+')" transform="rotate(-90 60 60)"/><g class="mcticks"></g></svg><div class="mcv"><b>0%</b><small></small></div><div class="mcl"></div>';
+    var tk=box.querySelector(".mcticks");for(var i=0;i<24;i++){var a=i/24*Math.PI*2,x1=60+Math.cos(a)*55,y1=60+Math.sin(a)*55,x2=60+Math.cos(a)*(i%6===0?59:57),y2=60+Math.sin(a)*(i%6===0?59:57);var ln=document.createElementNS("http://www.w3.org/2000/svg","line");ln.setAttribute("x1",x1);ln.setAttribute("y1",y1);ln.setAttribute("x2",x2);ln.setAttribute("y2",y2);tk.appendChild(ln)}
+    arc=box.querySelector(".mcarc");arc.style.strokeDasharray="301.6";arc.style.strokeDashoffset="301.6";
+  }
+  var C=301.6,p=Math.max(0,Math.min(100,pct));
+  requestAnimationFrame(function(){arc.style.strokeDashoffset=String(C*(1-p/100))});
+  box.querySelector(".mcv b").textContent=Math.round(pct)+"%";
+  box.querySelector(".mcv small").textContent=sub;box.querySelector(".mcl").textContent=label;
+}
+function mcCountdown(){
+  var ms=END-Date.now(),el1=document.getElementById("mcT");if(!el1)return;
+  var b=el1.querySelector(".mcbig");if(!b){el1.innerHTML='<div class="mck">T-minus to Dec 31, 11:59 PM CT</div><div class="mcbig">--</div><div class="mcs"></div>'}
+  b=el1.querySelector(".mcbig");var s=el1.querySelector(".mcs");
+  if(ms<=0){b.textContent="Closed";s.textContent="Entries are closed";return}
+  var t=Math.floor(ms/1000),d=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60);
+  b.textContent=d+"d "+pad(h)+"h "+pad(m)+"m";s.textContent=bizLeft()+" business days left in December";
+}
+function renderMission(){
+  var box=document.getElementById("mcGrid");if(!box)return;
+  var o=state.org,f=state.cfg,ps=poolStats(),t=todayCT();
+  if(!document.getElementById("mcT")){
+    box.innerHTML='<div class="mc-cell" id="mcT"></div><div class="mc-cell mcg" id="mcAam"></div><div class="mc-cell mcg" id="mcPam"></div><div class="mc-cell mcg" id="mcDec"></div><div class="mc-cell" id="mcTix"></div><div class="mc-cell wide" id="mcToday"></div>';
+  }
+  mcCountdown();
+  if(o){
+    var a=o.aam,p=o.pam;
+    mcGauge("mcAam","AAM + ACQ Q4",mcPct(a.oct+a.nov+a.dec,a.quota),"of Q4 plan","c1");
+    mcGauge("mcPam","PAM Q4",mcPct(p.oct+p.nov+p.dec,p.quota),"of Q4 plan","c2");
+  }else{mcGauge("mcAam","AAM + ACQ Q4",0,"waiting","c1");mcGauge("mcPam","PAM Q4",0,"waiting","c2")}
+  mcGauge("mcDec","December plan",mcPct(+f.closed||0,+f.call||0),money(+f.closed||0)+" closed","c3");
+  var tx=document.getElementById("mcTix");
+  if(!tx.querySelector(".mcrow")){tx.innerHTML='<div class="mck">Tickets in the draws</div><div class="mcrow"><div><b id="mcCw">0</b><small>closed-won</small></div><div><b id="mcFl">0</b><small>flow</small></div></div><div class="mcs" id="mcRp"></div>'}
+  animateNum(document.getElementById("mcCw"),ps.cw,function(v){return NUM.format(Math.round(v))});
+  animateNum(document.getElementById("mcFl"),ps.flow,function(v){return NUM.format(Math.round(v))});
+  document.getElementById("mcRp").textContent=Object.keys(ps.reps).length+" reps across "+ps.deals+" deals";
+  var td=document.getElementById("mcToday"),L=state.twelve||[],cur=null,nx=null;
+  L.forEach(function(d){if(d.date===t)cur=d;if(!nx&&d.date>t)nx=d});
+  var ic=function(d){return d.kind==="pipe"?"🌱 ":d.kind==="close"?"💰 ":""};
+  if(cur)td.innerHTML='<div class="mck">Today · day '+(L.indexOf(cur)+1)+' of '+L.length+'</div><div class="mcbig sm">'+ic(cur)+cur.title+'</div><div class="mcs">'+(cur.winner?"🏆 Winner: "+cur.winner:cur.how)+'</div>';
+  else if(nx)td.innerHTML='<div class="mck">Up next · '+fmtDay(nx.date)+'</div><div class="mcbig sm">'+ic(nx)+nx.title+'</div><div class="mcs">'+nx.how+'</div>';
+  else td.innerHTML='<div class="mck">12 Days of Christmas</div><div class="mcbig sm">'+(L.length?"All 12 days done":"Challenges coming")+'</div><div class="mcs">Winners are listed below.</div>';
+  td.querySelectorAll(".mcbig,.mcs").forEach(function(n){var raw=n.textContent;n.textContent=raw});
+}
+setInterval(function(){try{mcCountdown()}catch(e){}},1000);
+
+/* Lumi: a small guide who explains what each section shows, in words, from the page's own data */
+var LUMI={cur:"",shown:{},hid:false,t:0,state:"idle"};
+/* Lumi is the Agency Hub character, reused as-is (same body, face, colors and animation states). The costume is an optional layer so every Agency Fam tool can dress her for a campaign. */
+var LUMI_COSTUME="astronaut";
+try{LUMI.hid=localStorage.getItem("lumiHidden")==="1"}catch(e){}
+function lumiTips(){
+  var ps=poolStats(),o=state.org,f=state.cfg,L=state.twelve||[],t=todayCT(),cur=null;L.forEach(function(d){if(d.date===t)cur=d});
+  var cap="";try{cap=$("#capSel").selectedOptions[0].textContent}catch(e){}
+  var aam=o?Math.round(mcPct(o.aam.oct+o.aam.nov+o.aam.dec,o.aam.quota)):0,pam=o?Math.round(mcPct(o.pam.oct+o.pam.nov+o.pam.dec,o.pam.quota)):0;
+  return {
+    scene:"Hi, I'm Lumi! Tap me any time and I'll explain what you're looking at. I only repeat what's on the page. I never change a number.",
+    mission:"This is the flight deck: time left, how Q4 is tracking, December progress, ticket totals and today's contest. Same numbers as the sections below, in one glance.",
+    org:"Each bar is Q4 closed-won against plan, and the bright slice is December. Right now AAM + ACQ is at "+aam+"% and PAM is at "+pam+"%.",
+    prizes:"Two raffles, four winners each: $"+PRIZES.slice().reverse().join(", $")+". Closed-won earns 1 ticket per $"+RULE.cw+" on a deal. Flow earns 1 ticket per $"+RULE.flow+" on a deal created and closed in December.",
+    twelve:cur?"Today's contest: "+cur.title+". "+cur.how:"One contest each business day from Dec 7 to Dec 22. Pipe days go to the most MRR created, close days to the most closed-won. Each rep can win once.",
+    goal:"The rocket climbs with December closed-won dollars toward the December plan. So far that's "+money(+f.closed||0)+" of "+money(+f.call||0)+".",
+    spif:"These are the tickets earned so far: "+NUM.format(ps.cw)+" closed-won and "+NUM.format(ps.flow)+" flow. Odds are each rep's share of the tickets in that raffle.",
+    board:"Tap a rep to see the deals behind their tickets. Use the tabs to switch between the two raffles.",
+    drum:"Every ticket is its own slice of the wheel. "+(cap?"Draw setting: "+cap+". ":"")+"Both draws happen live in the first week of January.",
+    how:"The short version: close a deal for closed-won tickets, create and close it in December for flow tickets, and top the day on pipe days and close days.",
+    lb:"Teams and reps are ranked on Q4, and the bright slice of each bar is December. The ticket columns show each rep's December raffle tickets."
+  };
+}
+var LUMI_MAP=[["#scene","scene"],["#mission","mission"],["#orgSec","org"],["section[aria-labelledby=hPrize]","prizes"],["#twelveSec","twelve"],["section[aria-labelledby=hGoal]","goal"],["#spifSec","spif"],["section[aria-labelledby=hBoard]","board"],["section[aria-labelledby=hDrum]","drum"],["section[aria-labelledby=hHow]","how"],["#leaderboards","lb"]];
+function lumiBusy(){var w=document.getElementById("winner"),fi=document.getElementById("finale"),bx=document.getElementById("wheelBox");return (w&&!w.hidden)||(fi&&!fi.hidden)||(bx&&bx.classList.contains("spinning"))}
+function lumiSay(key,force){
+  var root=document.getElementById("lumi");if(!root||LUMI.hid)return;if(lumiBusy())return;
+  var tx=lumiTips()[key];if(!tx)return;
+  var b=root.querySelector(".lbub");b.querySelector("p").textContent=tx;b.classList.add("on");root.classList.add("talk");lumiMood("responding");
+  clearTimeout(LUMI.t);LUMI.t=setTimeout(function(){b.classList.remove("on");root.classList.remove("talk");lumiMood("idle")},force?14000:8500);
+}
+
+function lumiMood(s){LUMI.state=s;[].forEach.call(document.querySelectorAll("svg.lumi"),function(e){e.setAttribute("data-state",s)})}
+function lumiSprite(){
+  if(document.getElementById("lumiDefs"))return;
+  var s=document.createElement("div");s.id="lumiDefs";s.setAttribute("aria-hidden","true");s.style.cssText="position:absolute;width:0;height:0;overflow:hidden";
+  s.innerHTML='<svg width="0" height="0" focusable="false"><defs><radialGradient id="lumiBody" cx=".34" cy=".26" r=".9"><stop offset="0" stop-color="#ffffff"/><stop offset=".42" stop-color="#f2f6ff"/><stop offset=".76" stop-color="#d5e3ff"/><stop offset="1" stop-color="#dcd0fb"/></radialGradient><linearGradient id="lumiSheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="lumiIris" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b5fa8"/><stop offset="1" stop-color="#b7a5ff"/></linearGradient><linearGradient id="lumiGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe9ff" stop-opacity=".55"/><stop offset="1" stop-color="#8fb4ff" stop-opacity=".16"/></linearGradient><linearGradient id="lumiRim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6fb"/><stop offset="1" stop-color="#a9b4cf"/></linearGradient></defs></svg>';
+  document.body.appendChild(s);
+}
+/* Costume layers sit on top of the unchanged Lumi body. Add more campaigns here. */
+var LUMI_COSTUMES={
+  astronaut:'<g class="lumi-costume" data-costume="astronaut"><ellipse cx="50" cy="50" rx="47" ry="46" fill="url(#lumiGlass)" stroke="#9db4e8" stroke-width="2.2"/><path d="M22 28Q30 14 48 12" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" opacity=".85"/><path d="M82 66Q76 80 62 86" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".5"/><rect x="20" y="86" width="60" height="9" rx="4.5" fill="url(#lumiRim)" stroke="#7f8fb5" stroke-width="1.6"/><circle cx="30" cy="90.5" r="1.8" fill="#e65f5f"/><circle cx="70" cy="90.5" r="1.8" fill="#4aa8e6"/><path d="M50 4V-4" stroke="#7f8fb5" stroke-width="2.4" stroke-linecap="round"/><circle cx="50" cy="-6" r="3.4" fill="#ff8a5c" stroke="#7f8fb5" stroke-width="1.4"/></g>'
+};
+function lumiSvg(cls){
+  return '<svg class="lumi '+(cls||"")+'" viewBox="0 0 100 100" data-state="'+LUMI.state+'" aria-hidden="true" focusable="false"><g class="lumi-body"><path class="lumi-shape" d="M50 9C73 7 93 25 92 51C91 76 72 92 49 91C26 90 8 74 9 50C10 27 28 11 50 10Z" fill="url(#lumiBody)" stroke="rgba(112,140,225,.5)" stroke-width="1.6"/><ellipse cx="34" cy="26" rx="17" ry="8.5" fill="url(#lumiSheen)" transform="rotate(-24 34 26)"/><ellipse class="lumi-cheek" cx="24" cy="62" rx="7" ry="4.2" fill="#c8b6ff" opacity=".42"/><ellipse class="lumi-cheek" cx="76" cy="62" rx="7" ry="4.2" fill="#c8b6ff" opacity=".42"/><g class="lumi-eyes"><g class="lumi-eye"><ellipse cx="36" cy="50" rx="7.2" ry="9.8" fill="#15121f"/><ellipse cx="36" cy="55.5" rx="4.9" ry="4.1" fill="url(#lumiIris)" opacity=".85"/><circle cx="33.3" cy="45.4" r="3.1" fill="#fff"/><circle cx="39.3" cy="55.8" r="1.4" fill="#fff" opacity=".9"/></g><g class="lumi-eye"><ellipse cx="64" cy="50" rx="7.2" ry="9.8" fill="#15121f"/><ellipse cx="64" cy="55.5" rx="4.9" ry="4.1" fill="url(#lumiIris)" opacity=".85"/><circle cx="61.3" cy="45.4" r="3.1" fill="#fff"/><circle cx="67.3" cy="55.8" r="1.4" fill="#fff" opacity=".9"/></g></g><g class="lumi-happy"><path d="M29 53q7-10 14 0" stroke="#15121f" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M57 53q7-10 14 0" stroke="#15121f" stroke-width="3.4" fill="none" stroke-linecap="round"/></g><path class="lumi-smile" d="M44 67q6 5 12 0" stroke="#15121f" stroke-width="2.4" fill="none" stroke-linecap="round"/>'+(LUMI_COSTUMES[LUMI_COSTUME]||"")+'</g><g class="lumi-spark"><path d="M86 14l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2z" fill="#b6a2ff"/><path d="M12 28l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" fill="#86b0ff"/><path d="M84 82l1.4 3.6 3.6 1.4-3.6 1.4-1.4 3.6-1.4-3.6-3.6-1.4 3.6-1.4z" fill="#a9c4ff"/></g></svg>';
+}
+function lumiInit(){
+  if(document.getElementById("lumi"))return;
+  lumiSprite();
+  var r=document.createElement("div");r.id="lumi";r.className="lumi-fab"+(LUMI.hid?" away":"");
+  r.innerHTML='<div class="lbub" role="status"><p></p><div class="lbtn"><button type="button" data-a="hide">Hide Lumi</button></div></div><button type="button" class="lorb" aria-label="Ask Lumi to explain this section">'+lumiSvg("")+'</button><span class="lname">Lumi · mission crew</span>';
+  document.body.appendChild(r);
+  r.querySelector(".lorb").addEventListener("click",function(){
+    lumiMood("celebrate");setTimeout(function(){lumiMood("idle")},1000);
+    if(LUMI.hid){LUMI.hid=false;try{localStorage.removeItem("lumiHidden")}catch(e){}r.classList.remove("away");lumiSay(LUMI.cur||"scene",true);return}
+    var b=r.querySelector(".lbub");if(b.classList.contains("on")){b.classList.remove("on");r.classList.remove("talk");lumiMood("idle");return}
+    lumiSay(LUMI.cur||"scene",true);
+  });
+  r.querySelector("[data-a=hide]").addEventListener("click",function(){LUMI.hid=true;try{localStorage.setItem("lumiHidden","1")}catch(e){}r.classList.add("away");r.querySelector(".lbub").classList.remove("on");r.classList.remove("talk");lumiMood("idle")});
+  if(!window.IntersectionObserver)return;
+  var ratio={};
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ratio[e.target.dataset.lumi]=e.isIntersecting?e.intersectionRatio:0});
+    var best="",bv=0.12;Object.keys(ratio).forEach(function(k){if(ratio[k]>bv){bv=ratio[k];best=k}});
+    if(best&&best!==LUMI.cur){LUMI.cur=best;if(!LUMI.shown[best]&&!LUMI.hid){LUMI.shown[best]=1;clearTimeout(LUMI.d);LUMI.d=setTimeout(function(){if(LUMI.cur===best)lumiSay(best,false)},900)}}
+  },{threshold:[0,.15,.3,.5,.75]});
+  LUMI_MAP.forEach(function(m){var n=document.querySelector(m[0]);if(n){n.dataset.lumi=m[1];io.observe(n)}});
+}
+
 
 /* ---------- wheel ---------- */
 function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
@@ -1949,7 +2153,7 @@ var raf=0;
 function sched(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;renderAll()})}
 function renderAll(){
   var c=compute();state.cmp=c;
-  renderStamp();renderHero(c);renderGoal();renderRules();renderBoard(c);renderFeed(c);if(typeof renderSpifLB==="function"){renderSpifLB();var sg=(state.sample?"s":"")+Object.keys(state.deals||{}).length+":"+(state.boards?1:0);if(sg!==state.bsig){state.bsig=sg;renderBoards()}}drawWheel();
+  renderStamp();renderHero(c);renderGoal();renderRules();renderBoard(c);renderFeed(c);if(typeof renderSpifLB==="function"){renderSpifLB();var sg=(state.sample?"s":"")+Object.keys(state.deals||{}).length+":"+(state.boards?1:0);if(sg!==state.bsig){state.bsig=sg;renderBoards()}}if(typeof renderMission==="function")renderMission();drawWheel();
   drawUI();
   renderAdmin();
   if(allLoaded()||state.missing)state.first=false;
@@ -2049,7 +2253,7 @@ async function load(){
     var fresh=[];
     if(seen){Object.keys(state.deals).forEach(function(id){if(!seen[id])fresh.push(state.deals[id])})}
     seen={};Object.keys(state.deals).forEach(function(id){seen[id]=1});
-    state.org=j.org||null;state.twelve=j.twelve||[];renderOrg();renderTwelve();var bs=JSON.stringify(j.boards||null);if(bs!==lastB){lastB=bs;state.boards=j.boards||null;renderFlags();renderBoards()}
+    state.org=j.org||null;state.twelve=j.twelve||[];renderOrg();renderTwelve();renderMission();var bs=JSON.stringify(j.boards||null);if(bs!==lastB){lastB=bs;state.boards=j.boards||null;renderFlags();renderBoards()}
     showNote("");sched();
     if(!state.sample)fresh.forEach(function(d){
       if(d.status==="pending")return;var n=tk(d.amount);if(!isRep()&&n<1)return;
@@ -2060,7 +2264,7 @@ async function load(){
 function boot(){
   $("#dDate").value=todayCT();
   buildScene();renderWeek();tick();setInterval(tick,1000);setInterval(renderWeek,60000);
-  renderAll();renderFlags();renderBoards();renderOrg();renderTwelve();load();setInterval(load,60000);
+  renderAll();renderFlags();renderBoards();renderOrg();renderTwelve();renderMission();lumiInit();load();setInterval(load,60000);
 }
 boot();
 
