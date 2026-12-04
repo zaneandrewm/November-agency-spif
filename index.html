@@ -7,7 +7,7 @@
 :root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}
 </style>
-<title>Agency Fam November SPIF</title>
+<title>Agency Fam December SPIF</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,600;0,800;1,800;1,900&family=Inter:wght@400;500;600;700&display=swap">
@@ -779,36 +779,6 @@ svg.lumi *{transform-box:fill-box;transform-origin:center}
   .lumi[data-state="thinking"] .lumi-spark{opacity:.9}
 }
 
-/* ---- Mission control + Lumi (December visual layer) ---- */
-.mission{margin:18px 0 6px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(160deg,#0b1a40,#10285a 60%,#0b1a40);color:#eaf3fb;padding:16px 16px 0;overflow:hidden;position:relative;box-shadow:0 18px 40px -22px rgba(7,18,43,.8)}
-.mission::before{content:"";position:absolute;inset:0;background:radial-gradient(1px 1px at 12% 22%,#fff8,transparent),radial-gradient(1px 1px at 38% 70%,#fff6,transparent),radial-gradient(1.5px 1.5px at 66% 30%,#fff9,transparent),radial-gradient(1px 1px at 88% 64%,#fff7,transparent),radial-gradient(1px 1px at 78% 12%,#fff6,transparent);pointer-events:none}
-.mc-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;position:relative}
-.mc-head h2{margin:0;font-size:15px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
-.mc-sub{font-size:12px;opacity:.7;margin-left:auto}
-.mc-lights i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:#3ddc97;box-shadow:0 0 8px #3ddc97;animation:mcBlink 2.4s infinite}
-.mc-lights i:nth-child(2){background:#f5c04a;box-shadow:0 0 8px #f5c04a;animation-delay:.5s}.mc-lights i:nth-child(3){background:#4cd3e8;box-shadow:0 0 8px #4cd3e8;animation-delay:1s}
-@keyframes mcBlink{0%,100%{opacity:1}50%{opacity:.35}}
-.mc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px;position:relative}
-.mc-cell{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 14px;min-width:0;position:relative}
-.mc-cell.wide{grid-column:span 3}
-.mck{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.72;font-weight:600}
-.mcbig{font-size:28px;font-weight:800;letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums}.mcbig.sm{font-size:21px}
-.mcs{font-size:12.5px;opacity:.8;margin-top:4px;line-height:1.35}
-.mcrow{display:flex;gap:18px;margin-top:6px}.mcrow b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em}.mcrow small{font-size:12px;opacity:.75}
-.mcg{display:grid;grid-template-columns:84px 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center}
-.mcg svg{grid-row:1/3;width:84px;height:84px}
-.mcg .mcbg{fill:none;stroke:rgba(255,255,255,.14);stroke-width:9}
-.mcg .mcarc{fill:none;stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)}
-.mcg .mcticks line{stroke:rgba(255,255,255,.28);stroke-width:1}
-.mcg.c1{--ga:#4cd3e8;--gb:#7b8cff}.mcg.c2{--ga:#ff8ac0;--gb:#c06bff}.mcg.c3{--ga:#f5c04a;--gb:#ff8a5c}
-.mcv{grid-column:2;align-self:end}.mcv b{font-size:26px;font-weight:800;letter-spacing:-.02em}.mcv small{display:block;font-size:12px;opacity:.75}
-.mcl{grid-column:2;align-self:start;font-size:12.5px;font-weight:700;opacity:.92}
-.mc-ticker{margin:14px -16px 0;border-top:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.22);overflow:hidden;white-space:nowrap}
-.mc-tin{display:inline-flex;gap:38px;padding:8px 0;animation:mcTick 60s linear infinite;font-size:12.5px;letter-spacing:.04em;opacity:.85}
-.mc-tin span::before{content:"✦";margin-right:10px;color:#f5c04a}
-@keyframes mcTick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media (max-width:900px){.mc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mc-cell.wide,#mcTix{grid-column:span 2}.mc-sub{display:none}}
-@media (max-width:480px){.mcg{grid-template-columns:64px 1fr}.mcg svg{width:64px;height:64px}.mcbig{font-size:23px}}
 /* Lumi, fixed bottom-right */
 .lumi-fab{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:30;display:flex;flex-direction:column;align-items:flex-start;gap:6px;pointer-events:none}
 .lumi-fab>*{pointer-events:auto}
@@ -821,6 +791,114 @@ svg.lumi *{transform-box:fill-box;transform-origin:center}
 .lbub p{margin:0 0 8px}.lbtn button{border:0;background:none;color:var(--muted);font-size:12px;text-decoration:underline;cursor:pointer;padding:0}
 @keyframes lbIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.mc-lights i,.mc-tin,.lumi-fab .lorb{animation:none!important}.mcg .mcarc{transition:none}}
+
+/* ===== v9 refinement: light, atmospheric, premium. Presentation only. ===== */
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --surface2:#f3f1ec; --line:#e8e4dc; --muted:#5b6785;
+  --s1:#e4eefc; --s2:#edf1fb; --s3:#f6f1fa; --s4:#fdf4e8; --sunc:rgba(255,224,170,.85); --lav:rgba(190,170,245,.35);
+  --m1a:#a9baea; --m1b:#e1e7fa; --m2a:#7c9fd8; --m2b:#cddcf2; --m3a:#5b97c6; --m3b:#bcd9e6; --mist:rgba(255,255,255,.78);
+  --h-a:#0c1a3a; --h-b:#0a7f95; --h-c:#6a5be0; --glass:rgba(255,255,255,.68); --glass-line:rgba(255,255,255,.9); --shadow-s:0 18px 40px -26px rgba(30,45,100,.45);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0a1126; --surface:#101b3d; --surface2:#16254b; --line:#27386a;
+  --s1:#0f1a3d; --s2:#17215a; --s3:#2a2a6c; --s4:#4a3a62; --sunc:rgba(255,190,130,.45); --lav:rgba(130,110,230,.3);
+  --m1a:#34468f; --m1b:#1a2557; --m2a:#2c4c98; --m2b:#142652; --m3a:#25598f; --m3b:#102a4a; --mist:rgba(120,130,220,.22);
+  --h-a:#eaf3fb; --h-b:#4cd3e8; --h-c:#b3a5ff; --glass:rgba(22,37,75,.62); --glass-line:rgba(255,255,255,.14);
+}}
+:root[data-theme="dark"]{
+  --bg:#0a1126; --surface:#101b3d; --surface2:#16254b; --line:#27386a;
+  --s1:#0f1a3d; --s2:#17215a; --s3:#2a2a6c; --s4:#4a3a62; --sunc:rgba(255,190,130,.45); --lav:rgba(130,110,230,.3);
+  --m1a:#34468f; --m1b:#1a2557; --m2a:#2c4c98; --m2b:#142652; --m3a:#25598f; --m3b:#102a4a; --mist:rgba(120,130,220,.22);
+  --h-a:#eaf3fb; --h-b:#4cd3e8; --h-c:#b3a5ff; --glass:rgba(22,37,75,.62); --glass-line:rgba(255,255,255,.14);
+}
+body::before{display:none}
+.sec{margin-top:64px}
+/* hero: no box, the sky is part of the page */
+.scene{overflow:visible;border-radius:0;background:none;box-shadow:none;color:var(--ink);padding-bottom:clamp(150px,15vw,190px)}
+.scene h1,.scene .lede{text-shadow:none}
+.sky{overflow:hidden;background:radial-gradient(60% 50% at 14% 12%,var(--lav),transparent 70%),linear-gradient(180deg,var(--s1) 0%,var(--s2) 38%,var(--s3) 68%,var(--s4) 100%);
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 22%,#000 80%,transparent 100%),linear-gradient(to right,transparent 0,#000 17%,#000 83%,transparent 100%);
+  mask-image:linear-gradient(to bottom,transparent 0,#000 22%,#000 80%,transparent 100%),linear-gradient(to right,transparent 0,#000 17%,#000 83%,transparent 100%);
+  -webkit-mask-composite:source-in;mask-composite:intersect}
+.sky::before,.sky::after{content:none!important}
+.stars{opacity:0}
+:root[data-theme="dark"] .stars{opacity:.7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .stars{opacity:.7}}
+.sun{position:absolute;right:16%;top:-6%;width:min(54%,560px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,250,235,.95) 0 9%,var(--sunc) 24%,transparent 66%)}
+.glow{background:radial-gradient(70% 70% at 62% 100%,rgba(255,226,180,.55),transparent 70%);height:70%}
+.cloud{background:rgba(255,255,255,.7);filter:blur(14px);height:44px}
+:root[data-theme="dark"] .cloud{background:rgba(160,170,255,.14)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cloud{background:rgba(160,170,255,.14)}}
+.mtn{filter:drop-shadow(0 -6px 18px rgba(120,140,210,.14))}
+.mtn.m1 path:first-of-type{fill:url(#mg1);opacity:1}.mtn.m2 path:first-of-type{fill:url(#mg2)}.mtn.m3 path:first-of-type{fill:url(#mg3)}
+.mtn.m1{height:66%}.mtn.m2{height:54%}.mtn.m3{height:36%}
+.mist{position:absolute;left:-10%;width:120%;height:22%;pointer-events:none;background:radial-gradient(60% 100% at 50% 100%,var(--mist),transparent 72%);filter:blur(10px)}
+.mist.mi1{bottom:34%}.mist.mi2{bottom:18%}
+.copy{padding-top:clamp(30px,4vw,56px)}
+.eyebrow{color:var(--accent);letter-spacing:.14em;font-size:11.5px}
+h1{font-style:normal;font-weight:700;font-size:clamp(30px,3.6vw,46px);line-height:1.05;letter-spacing:-.04em;color:var(--muted);margin:12px 0 18px}
+h1 .amt{display:block;text-decoration:none;color:transparent;background:linear-gradient(110deg,var(--h-a) 0%,var(--h-b) 62%,var(--h-c) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-size:2.15em;font-weight:800;letter-spacing:-.05em;line-height:1;padding-bottom:.06em;margin-bottom:2px}
+.lede{color:var(--muted);font-size:17px;max-width:44ch;line-height:1.5}
+.stats{display:flex;gap:clamp(16px,2.4vw,30px);flex-wrap:wrap;margin-top:28px;padding-top:18px;border-top:1px solid rgba(90,100,150,.18);max-width:600px}
+.tile{background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;border-radius:0}
+.tile .k{color:var(--muted);font-size:11.5px;letter-spacing:.04em}
+.tile .v{font-weight:700;font-size:clamp(24px,3vw,32px);color:var(--ink);letter-spacing:-.02em}
+.scene .btn.ghost,.scene .btn.ghost.sm{color:var(--muted);border-color:var(--line);background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.scene .replay{top:14px!important;bottom:auto!important;left:clamp(14px,3vw,40px)!important;opacity:.75}.scene .replay:hover{opacity:1}
+/* altitude gauge: lighter, labels no longer clipped */
+.scene{--ax:124px}
+.axis{background:linear-gradient(to top,rgba(70,90,160,.35),rgba(70,90,160,.12));width:2px}
+.tick{background:rgba(70,90,160,.4)}
+.tick span{color:var(--muted);font-size:11px}
+.tick.top{background:var(--flame1)}
+.tick.top span{color:#4a3200;background:linear-gradient(135deg,#ffe38a,#ffc93f);font-weight:800;padding:3px 9px;box-shadow:0 6px 14px -8px rgba(200,140,0,.7)}
+.pin{background:var(--flame1);box-shadow:0 0 0 5px rgba(255,201,63,.28),0 4px 10px -2px rgba(200,140,0,.5)}
+.pendseg{border-left-color:var(--flame2)}
+.here{background:var(--glass);border:1px solid var(--glass-line);color:var(--ink);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:var(--shadow-s)}
+.here::after{border-left-color:var(--glass)}
+.here b{color:var(--ink)}.here small{color:var(--muted);font-weight:600}
+.altcap{color:var(--muted);right:18px}
+/* pearl rocket */
+.rocket svg{filter:drop-shadow(0 14px 20px rgba(80,100,190,.28))}
+.rk-eye{transform-box:fill-box;transform-origin:center;animation:lumiBlink 6.4s infinite}
+.trail{background:linear-gradient(180deg,rgba(255,226,170,.7),rgba(255,190,120,.22) 45%,transparent);filter:blur(9px)}
+.puff{background:radial-gradient(circle,rgba(255,255,255,.95),rgba(255,255,255,0) 70%);box-shadow:0 6px 20px rgba(120,140,210,.18)}
+/* countdown: one, light */
+.tminus{background:var(--glass);color:var(--ink);border:1px solid var(--glass-line);box-shadow:var(--shadow-s);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:24px;margin-top:20px;-webkit-mask:none;mask:none}
+.tminus{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 32px;padding:22px 28px}
+.tm-a{padding:0}.tm-b{padding:0;border:0}
+.clk-lab{color:var(--accent);font-size:11.5px;letter-spacing:.12em}
+.cells{margin-top:0;gap:10px;grid-template-columns:repeat(4,92px)}
+.cell{background:var(--surface2);border-radius:14px;padding:12px 4px}
+.cell b{color:var(--ink);font-weight:700}
+.cell span{color:var(--muted)}
+.clk-foot{margin-top:6px;color:var(--muted);font-size:13px}
+@media (max-width:760px){.tminus{grid-template-columns:1fr;padding:18px}.cells{grid-template-columns:repeat(4,minmax(0,1fr))}.scene{--ax:106px}}
+/* live activity */
+.feed{background:var(--glass);border:1px solid var(--glass-line);box-shadow:var(--shadow-s);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+/* leaderboard flags: frosted cards, team color as identity */
+.flags{bottom:clamp(14px,2.4vw,30px);grid-template-columns:repeat(6,minmax(0,1fr))}
+.flag{height:104px;background:var(--glass);border:1px solid var(--glass-line);color:var(--ink);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:var(--shadow-s),inset 0 1px 0 rgba(255,255,255,.7);border-radius:18px;padding:10px 12px 10px;overflow:hidden;animation:flagFloat 8s ease-in-out infinite;animation-delay:var(--sd,0s);transform:none;rotate:0deg}
+.flag.team{background:var(--glass)}
+.flag::after{content:none}
+.flag::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;inset:0 0 auto 0;border-radius:0;background:linear-gradient(90deg,var(--fa),var(--fb));opacity:.95;animation:none;background-size:100% 100%;background-position:0 0;pointer-events:none}
+.flag:hover{transform:translateY(-3px);animation-play-state:paused}
+.flag{display:block;height:116px}
+.flag .fl{position:absolute;right:10px;top:12px;background:linear-gradient(135deg,var(--fa),var(--fb));box-shadow:0 6px 14px -6px rgba(30,40,100,.55);padding:3px;width:32px;height:32px}
+.flag .ft{display:block}
+.flag .t,.flag.team .t{color:var(--muted);font-size:9px;letter-spacing:.07em;padding-right:36px;-webkit-line-clamp:2;min-height:22px;line-height:1.2}
+.flag .n{color:var(--ink);text-shadow:none;font-style:normal;font-weight:800;letter-spacing:-.01em;margin-top:5px}
+.flag .s{color:var(--accent);opacity:1;font-weight:700}
+@keyframes flagFloat{0%,100%{translate:0 0}50%{translate:0 -4px}}
+@media (max-width:900px){.flags{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.flag{height:116px}}
+@media (max-width:640px){.copy{padding-top:74px}.flags{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.scene{padding-bottom:350px}}
+/* softer surfaces everywhere else */
+.orgc,.tcard,.pz:not(.grand){box-shadow:var(--shadow-s)}
+.orgc{border-radius:24px}
+@media (prefers-reduced-motion:reduce){.flag,.rk-eye{animation:none!important}}
+
+:root[data-theme="dark"] .sun{opacity:.55}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sun{opacity:.55}}
 </style>
 
 <div class="wrap">
@@ -835,18 +913,20 @@ svg.lumi *{transform-box:fill-box;transform-origin:center}
     <section class="scene" id="scene" aria-labelledby="h1">
       <div class="sky" aria-hidden="true">
         <div class="stars" id="starsA"></div><div class="stars b" id="starsB"></div>
-        <div class="glow"></div>
+        <span class="sun"></span><div class="glow"></div>
         <i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i>
-        <svg class="mtn m1" viewBox="0 0 1440 400" preserveAspectRatio="none"><path d="M0 400V250L120 190 220 240 360 130 470 210 560 170 700 250 820 150 930 230 1060 120 1180 220 1300 170 1440 240V400Z" fill="#3a86c9" opacity=".5"/><path d="M330 152 360 130 392 154 372 148 360 160 346 148Z M1030 142 1060 120 1090 144 1072 138 1060 150 1046 138Z M790 172 820 150 850 174 834 168 820 180 806 168Z" fill="#fff" opacity=".7"/></svg>
-        <svg class="mtn m2" viewBox="0 0 1440 400" preserveAspectRatio="none"><path d="M0 400V300L90 250 200 300 330 200 450 290 580 230 720 310 860 220 980 300 1120 210 1250 290 1360 250 1440 300V400Z" fill="#175aa8"/><path d="M304 220 330 200 358 222 342 217 330 228 318 217Z M834 238 860 220 888 240 872 236 860 246 848 236Z M1094 228 1120 210 1148 230 1132 226 1120 236 1106 226Z" fill="#fff" opacity=".55"/></svg>
-        <svg class="mtn m3" viewBox="0 0 1440 400" preserveAspectRatio="none"><path d="M0 400V340L140 300 260 345 420 280 560 340 700 310 860 350 1000 295 1160 345 1300 310 1440 345V400Z" fill="#0b2c66"/></svg>
+        <svg class="mtn m1" viewBox="0 0 1440 400" preserveAspectRatio="none"><defs><linearGradient id="mg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--m1a)"/><stop offset="1" style="stop-color:var(--m1b)"/></linearGradient></defs><path d="M0 400V236C70 214 130 160 220 168C310 176 350 112 446 90C536 70 592 142 684 152C770 162 818 102 918 80C1010 60 1084 132 1174 142C1264 152 1356 112 1440 150V400Z" fill="url(#mg1)"/><path d="M446 90C500 98 528 132 556 170L520 400H430Z M918 80C972 90 1004 124 1032 160L1000 400H900Z" fill="#6c7fc4" opacity=".10"/></svg>
+        <i class="mist mi1"></i>
+        <svg class="mtn m2" viewBox="0 0 1440 400" preserveAspectRatio="none"><defs><linearGradient id="mg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--m2a)"/><stop offset="1" style="stop-color:var(--m2b)"/></linearGradient></defs><path d="M0 400V292C80 270 150 232 246 226C340 220 394 168 488 184C580 200 632 258 730 252C826 246 884 186 982 178C1074 170 1150 232 1246 240C1332 246 1392 214 1440 226V400Z" fill="url(#mg2)"/><path d="M488 184C530 196 556 226 584 262L552 400H470Z M982 178C1026 188 1052 214 1078 246L1048 400H966Z" fill="#4f6fb0" opacity=".10"/></svg>
+        <i class="mist mi2"></i>
+        <svg class="mtn m3" viewBox="0 0 1440 400" preserveAspectRatio="none"><defs><linearGradient id="mg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--m3a)"/><stop offset="1" style="stop-color:var(--m3b)"/></linearGradient></defs><path d="M0 400V318C100 296 190 286 300 304C410 322 470 280 580 282C690 284 760 330 880 322C1000 314 1070 276 1180 284C1290 292 1370 314 1440 300V400Z" fill="url(#mg3)"/></svg>
       </div>
 
       <div class="scene-in">
         <div class="copy">
           <div class="eyebrow rise">Agency AAM, Agency ACQ + PAM · Dec 4 to Dec 31</div>
           <h1 id="h1" class="rise d1"><span class="amt">$4,000</span> up for grabs.</h1>
-          <p class="lede rise d2">Two raffles, a prize every business day and a team finale. Every $400 closed-won earns a raffle ticket, and every $200 on a deal created and closed in December earns a flow ticket.</p>
+          <p class="lede rise d2">Two raffles, a prize every business day and a team finale. Close deals, create pipe, and watch the rocket climb.</p>
           <div class="stats rise d3">
             <div class="tile"><div class="k">Closed-won tickets</div><div class="v" id="vTix">0</div></div>
             <div class="tile"><div class="k">Flow tickets</div><div class="v" id="vFlow">0</div></div>
@@ -871,19 +951,27 @@ svg.lumi *{transform-box:fill-box;transform-origin:center}
             <span class="trail"></span><span class="puffs" id="puffs"></span>
             <svg viewBox="0 0 120 276" aria-hidden="true">
               <defs>
-                <linearGradient id="bodyG" x1="0" x2="1"><stop offset="0" stop-color="#c3dbef"/><stop offset=".45" stop-color="#ffffff"/><stop offset="1" stop-color="#93b6d6"/></linearGradient>
-                <linearGradient id="finG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc93f"/><stop offset="1" stop-color="#f2761b"/></linearGradient>
-                <linearGradient id="flameG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".35" stop-color="#ffc93f"/><stop offset="1" stop-color="#f2761b" stop-opacity="0"/></linearGradient>
-                <linearGradient id="flameG2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffe27a" stop-opacity="0"/></linearGradient>
+                <radialGradient id="rkBody" cx=".34" cy=".26" r=".95"><stop offset="0" stop-color="#ffffff"/><stop offset=".42" stop-color="#f2f6ff"/><stop offset=".76" stop-color="#d5e3ff"/><stop offset="1" stop-color="#dcd0fb"/></radialGradient>
+                <linearGradient id="rkMetal" x1="0" x2="1"><stop offset="0" stop-color="#a9b6d2"/><stop offset=".42" stop-color="#f7f9fe"/><stop offset="1" stop-color="#97a6c5"/></linearGradient>
+                <linearGradient id="rkTeal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6fe6f2"/><stop offset="1" stop-color="#12a0ba"/></linearGradient>
+                <radialGradient id="rkGlass" cx=".35" cy=".3" r=".95"><stop offset="0" stop-color="#4a5fb0"/><stop offset="1" stop-color="#151b40"/></radialGradient>
+                <linearGradient id="rkSheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+                <linearGradient id="flameG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbe8"/><stop offset=".4" stop-color="#ffd98a"/><stop offset="1" stop-color="#ff9f4a" stop-opacity="0"/></linearGradient>
+                <linearGradient id="flameG2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#fff0b8" stop-opacity="0"/></linearGradient>
               </defs>
-              <g class="flame"><path d="M44 184C38 220 52 248 60 274 68 248 82 220 76 184Z" fill="url(#flameG)"/><path d="M52 184C50 208 56 226 60 244 64 226 70 208 68 184Z" fill="url(#flameG2)"/></g>
-              <path d="M30 120 6 172V200L30 172Z" fill="url(#finG)"/><path d="M90 120 114 172V200L90 172Z" fill="url(#finG)"/>
-              <path d="M42 168H78L72 186H48Z" fill="#0c1a3a"/>
-              <path d="M60 4C84 32 92 72 92 124V170H28V124C28 72 36 32 60 4Z" fill="url(#bodyG)"/>
-              <path d="M28 148H92V160H28Z" fill="#19b4cc"/>
-              <path d="M60 4C70 14 78 26 83 42H37C42 26 50 14 60 4Z" fill="#0c1a3a"/>
-              <circle cx="60" cy="86" r="17" fill="#0c1a3a"/><circle cx="60" cy="86" r="12.5" fill="#19b4cc"/>
-              <path d="M52 82a9 9 0 0 1 9-6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
+              <g class="flame"><path d="M46 184C41 218 52 246 60 272 68 246 79 218 74 184Z" fill="url(#flameG)"/><path d="M53 184C51 206 56 224 60 240 64 224 69 206 67 184Z" fill="url(#flameG2)"/></g>
+              <path d="M33 120C21 136 13 158 10 190C10 197 17 199 22 194L36 176Z" fill="url(#rkTeal)" stroke="#0d7f95" stroke-opacity=".35" stroke-width="1.2"/>
+              <path d="M87 120C99 136 107 158 110 190C110 197 103 199 98 194L84 176Z" fill="url(#rkTeal)" stroke="#0d7f95" stroke-opacity=".35" stroke-width="1.2"/>
+              <rect x="43" y="168" width="34" height="18" rx="7" fill="url(#rkMetal)" stroke="#7f8fb5" stroke-opacity=".6" stroke-width="1.4"/>
+              <path d="M60 5C86 34 94 76 94 124V170C94 177 90 182 83 182H37C30 182 26 177 26 170V124C26 76 34 34 60 5Z" fill="url(#rkBody)" stroke="rgba(112,140,225,.55)" stroke-width="1.6"/>
+              <path d="M60 5C70 15 79 28 84 44H36C41 28 50 15 60 5Z" fill="url(#rkMetal)" stroke="#7f8fb5" stroke-opacity=".5" stroke-width="1.2"/>
+              <path d="M26 150H94V160H26Z" fill="url(#rkTeal)" opacity=".92"/>
+              <ellipse cx="44" cy="62" rx="7" ry="22" transform="rotate(-9 44 62)" fill="url(#rkSheen)" opacity=".7"/>
+              <circle cx="60" cy="90" r="19" fill="#e8eeff" stroke="#a9b4cf" stroke-width="3"/>
+              <circle cx="60" cy="90" r="14.5" fill="url(#rkGlass)"/>
+              <g class="rk-eyes"><ellipse class="rk-eye" cx="54.2" cy="90" rx="2.6" ry="3.7" fill="#fff"/><ellipse class="rk-eye" cx="65.8" cy="90" rx="2.6" ry="3.7" fill="#fff"/></g>
+              <path d="M55.6 95.6q4.4 3 8.8 0" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".85"/>
+              <path d="M51 82a11 11 0 0 1 10-5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".7"/>
             </svg>
           </button>
           <div class="altcap" id="altCap">Altitude is closed won toward our call</div>
@@ -893,15 +981,12 @@ svg.lumi *{transform-box:fill-box;transform-origin:center}
       <div class="flags" id="flags" hidden></div>
     </section>
 
-    <section class="mission" id="mission" aria-labelledby="hMission">
-      <div class="mc-head"><span class="mc-lights" aria-hidden="true"><i></i><i></i><i></i></span><h2 id="hMission">Mission control</h2><span class="mc-sub">Live, from the same numbers as every section below</span></div>
-      <div class="mc-grid" id="mcGrid"></div>
-      <div class="mc-ticker" aria-hidden="true"><div class="mc-tin"><span>Closed-won raffle · 1 ticket per $400</span><span>Flow raffle · 1 ticket per $200 on deals created and closed in December</span><span>12 Days of Christmas · Dec 7 to Dec 22</span><span>Entries close Dec 31, 11:59 PM CT</span><span>Both raffles drawn live in the first week of January</span><span>Closed-won raffle · 1 ticket per $400</span><span>Flow raffle · 1 ticket per $200 on deals created and closed in December</span><span>12 Days of Christmas · Dec 7 to Dec 22</span><span>Entries close Dec 31, 11:59 PM CT</span><span>Both raffles drawn live in the first week of January</span></div></div>
-    </section>
-
-    <section class="tminus stub" aria-label="Countdown to the end of the SPIF">
+    <section class="tminus" aria-label="Countdown to the end of the SPIF">
       <div class="tm-a">
-        <div class="clk-lab">T-minus · entries close Thu, Dec 31 · 11:59 PM CT</div>
+        <div class="clk-lab">Entries close Thu, Dec 31 · 11:59 PM CT</div>
+        <div class="clk-foot">Both raffles are drawn live in the first week of January.</div>
+      </div>
+      <div class="tm-b">
         <div class="cells" id="cells" role="timer" aria-live="off">
           <div class="cell"><b id="cD">00</b><span>days</span></div>
           <div class="cell"><b id="cH">00</b><span>hours</span></div>
@@ -909,11 +994,6 @@ svg.lumi *{transform-box:fill-box;transform-origin:center}
           <div class="cell"><b id="cS">00</b><span>sec</span></div>
         </div>
         <div class="closedmsg" id="closedMsg" hidden>Entries are closed.</div>
-      </div>
-      <div class="tm-b">
-        <div class="clk-lab">The 12 days · Dec 7 to Dec 22</div>
-        <div class="week" id="week"></div>
-        <div class="clk-foot">Both raffles are drawn live in the first week of January</div>
       </div>
     </section>
 
@@ -1238,7 +1318,7 @@ function tick(){
   $("#cM").textContent=pad(Math.floor(s%3600/60));$("#cS").textContent=pad(s%60);
 }
 function renderWeek(){
-  var w=$("#week"),t=todayCT();w.textContent="";
+  var w=$("#week"),t=todayCT();if(!w)return;w.textContent="";
   DAYS.forEach(function(d){
     var c=el("div","day"+(d[0]<t?" past":"")+(d[0]===t?" today":""));
     c.appendChild(document.createTextNode(d[1]));c.appendChild(el("b",null,String(+d[0].slice(8))));w.appendChild(c);
@@ -1598,56 +1678,7 @@ if(window.IntersectionObserver){
 
 /* ---------- Mission control strip + Lumi guide: presentation only. Reads the same state and helpers as the rest of the page; calculates nothing new. ---------- */
 function mcPct(a,b){return b>0?a/b*100:0}
-function mcGauge(id,label,pct,sub,color){
-  var box=document.getElementById(id);if(!box)return;
-  var arc=box.querySelector(".mcarc");
-  if(!arc){
-    box.textContent="";box.className="mc-cell mcg "+color;
-    box.innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="g'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--ga)"/><stop offset="1" stop-color="var(--gb)"/></linearGradient></defs><circle class="mcbg" cx="60" cy="60" r="48"/><circle class="mcarc" cx="60" cy="60" r="48" stroke="url(#g'+id+')" transform="rotate(-90 60 60)"/><g class="mcticks"></g></svg><div class="mcv"><b>0%</b><small></small></div><div class="mcl"></div>';
-    var tk=box.querySelector(".mcticks");for(var i=0;i<24;i++){var a=i/24*Math.PI*2,x1=60+Math.cos(a)*55,y1=60+Math.sin(a)*55,x2=60+Math.cos(a)*(i%6===0?59:57),y2=60+Math.sin(a)*(i%6===0?59:57);var ln=document.createElementNS("http://www.w3.org/2000/svg","line");ln.setAttribute("x1",x1);ln.setAttribute("y1",y1);ln.setAttribute("x2",x2);ln.setAttribute("y2",y2);tk.appendChild(ln)}
-    arc=box.querySelector(".mcarc");arc.style.strokeDasharray="301.6";arc.style.strokeDashoffset="301.6";
-  }
-  var C=301.6,p=Math.max(0,Math.min(100,pct));
-  requestAnimationFrame(function(){arc.style.strokeDashoffset=String(C*(1-p/100))});
-  box.querySelector(".mcv b").textContent=Math.round(pct)+"%";
-  box.querySelector(".mcv small").textContent=sub;box.querySelector(".mcl").textContent=label;
-}
-function mcCountdown(){
-  var ms=END-Date.now(),el1=document.getElementById("mcT");if(!el1)return;
-  var b=el1.querySelector(".mcbig");if(!b){el1.innerHTML='<div class="mck">T-minus to Dec 31, 11:59 PM CT</div><div class="mcbig">--</div><div class="mcs"></div>'}
-  b=el1.querySelector(".mcbig");var s=el1.querySelector(".mcs");
-  if(ms<=0){b.textContent="Closed";s.textContent="Entries are closed";return}
-  var t=Math.floor(ms/1000),d=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60);
-  b.textContent=d+"d "+pad(h)+"h "+pad(m)+"m";s.textContent=bizLeft()+" business days left in December";
-}
-function renderMission(){
-  var box=document.getElementById("mcGrid");if(!box)return;
-  var o=state.org,f=state.cfg,ps=poolStats(),t=todayCT();
-  if(!document.getElementById("mcT")){
-    box.innerHTML='<div class="mc-cell" id="mcT"></div><div class="mc-cell mcg" id="mcAam"></div><div class="mc-cell mcg" id="mcPam"></div><div class="mc-cell mcg" id="mcDec"></div><div class="mc-cell" id="mcTix"></div><div class="mc-cell wide" id="mcToday"></div>';
-  }
-  mcCountdown();
-  if(o){
-    var a=o.aam,p=o.pam;
-    mcGauge("mcAam","AAM + ACQ Q4",mcPct(a.oct+a.nov+a.dec,a.quota),"of Q4 plan","c1");
-    mcGauge("mcPam","PAM Q4",mcPct(p.oct+p.nov+p.dec,p.quota),"of Q4 plan","c2");
-  }else{mcGauge("mcAam","AAM + ACQ Q4",0,"waiting","c1");mcGauge("mcPam","PAM Q4",0,"waiting","c2")}
-  mcGauge("mcDec","December plan",mcPct(+f.closed||0,+f.call||0),money(+f.closed||0)+" closed","c3");
-  var tx=document.getElementById("mcTix");
-  if(!tx.querySelector(".mcrow")){tx.innerHTML='<div class="mck">Tickets in the draws</div><div class="mcrow"><div><b id="mcCw">0</b><small>closed-won</small></div><div><b id="mcFl">0</b><small>flow</small></div></div><div class="mcs" id="mcRp"></div>'}
-  animateNum(document.getElementById("mcCw"),ps.cw,function(v){return NUM.format(Math.round(v))});
-  animateNum(document.getElementById("mcFl"),ps.flow,function(v){return NUM.format(Math.round(v))});
-  document.getElementById("mcRp").textContent=Object.keys(ps.reps).length+" reps across "+ps.deals+" deals";
-  var td=document.getElementById("mcToday"),L=state.twelve||[],cur=null,nx=null;
-  L.forEach(function(d){if(d.date===t)cur=d;if(!nx&&d.date>t)nx=d});
-  var ic=function(d){return d.kind==="pipe"?"🌱 ":d.kind==="close"?"💰 ":""};
-  if(cur)td.innerHTML='<div class="mck">Today · day '+(L.indexOf(cur)+1)+' of '+L.length+'</div><div class="mcbig sm">'+ic(cur)+cur.title+'</div><div class="mcs">'+(cur.winner?"🏆 Winner: "+cur.winner:cur.how)+'</div>';
-  else if(nx)td.innerHTML='<div class="mck">Up next · '+fmtDay(nx.date)+'</div><div class="mcbig sm">'+ic(nx)+nx.title+'</div><div class="mcs">'+nx.how+'</div>';
-  else td.innerHTML='<div class="mck">12 Days of Christmas</div><div class="mcbig sm">'+(L.length?"All 12 days done":"Challenges coming")+'</div><div class="mcs">Winners are listed below.</div>';
-  td.querySelectorAll(".mcbig,.mcs").forEach(function(n){var raw=n.textContent;n.textContent=raw});
-}
-setInterval(function(){try{mcCountdown()}catch(e){}},1000);
-
+function renderMission(){}
 /* Lumi: a small guide who explains what each section shows, in words, from the page's own data */
 var LUMI={cur:"",shown:{},hid:false,t:0,state:"idle"};
 /* Lumi is the Agency Hub character, reused as-is (same body, face, colors and animation states). The costume is an optional layer so every Agency Fam tool can dress her for a campaign. */
@@ -1659,7 +1690,6 @@ function lumiTips(){
   var aam=o?Math.round(mcPct(o.aam.oct+o.aam.nov+o.aam.dec,o.aam.quota)):0,pam=o?Math.round(mcPct(o.pam.oct+o.pam.nov+o.pam.dec,o.pam.quota)):0;
   return {
     scene:"Hi, I'm Lumi! Tap me any time and I'll explain what you're looking at. I only repeat what's on the page. I never change a number.",
-    mission:"This is the flight deck: time left, how Q4 is tracking, December progress, ticket totals and today's contest. Same numbers as the sections below, in one glance.",
     org:"Each bar is Q4 closed-won against plan, and the bright slice is December. Right now AAM + ACQ is at "+aam+"% and PAM is at "+pam+"%.",
     prizes:"Two raffles, four winners each: $"+PRIZES.slice().reverse().join(", $")+". Closed-won earns 1 ticket per $"+RULE.cw+" on a deal. Flow earns 1 ticket per $"+RULE.flow+" on a deal created and closed in December.",
     twelve:cur?"Today's contest: "+cur.title+". "+cur.how:"One contest each business day from Dec 7 to Dec 22. Pipe days go to the most MRR created, close days to the most closed-won. Each rep can win once.",
@@ -1671,7 +1701,7 @@ function lumiTips(){
     lb:"Teams and reps are ranked on Q4, and the bright slice of each bar is December. The ticket columns show each rep's December raffle tickets."
   };
 }
-var LUMI_MAP=[["#scene","scene"],["#mission","mission"],["#orgSec","org"],["section[aria-labelledby=hPrize]","prizes"],["#twelveSec","twelve"],["section[aria-labelledby=hGoal]","goal"],["#spifSec","spif"],["section[aria-labelledby=hBoard]","board"],["section[aria-labelledby=hDrum]","drum"],["section[aria-labelledby=hHow]","how"],["#leaderboards","lb"]];
+var LUMI_MAP=[["#scene","scene"],["#orgSec","org"],["section[aria-labelledby=hPrize]","prizes"],["#twelveSec","twelve"],["section[aria-labelledby=hGoal]","goal"],["#spifSec","spif"],["section[aria-labelledby=hBoard]","board"],["section[aria-labelledby=hDrum]","drum"],["section[aria-labelledby=hHow]","how"],["#leaderboards","lb"]];
 function lumiBusy(){var w=document.getElementById("winner"),fi=document.getElementById("finale"),bx=document.getElementById("wheelBox");return (w&&!w.hidden)||(fi&&!fi.hidden)||(bx&&bx.classList.contains("spinning"))}
 function lumiSay(key,force){
   var root=document.getElementById("lumi");if(!root||LUMI.hid)return;if(lumiBusy())return;
