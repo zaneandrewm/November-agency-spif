@@ -899,6 +899,12 @@ h1 .amt{display:block;text-decoration:none;color:transparent;background:linear-g
 
 :root[data-theme="dark"] .sun{opacity:.55}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sun{opacity:.55}}
+
+/* five-winner ladders and the single daily-prize card */
+.prizes.five{grid-template-columns:1.5fr repeat(4,minmax(0,1fr))}
+.prizes.one{grid-template-columns:minmax(0,560px)}
+@media (max-width:900px){.prizes.five{grid-template-columns:1fr 1fr}.prizes.five .grand{grid-column:1/-1}}
+@media (max-width:480px){.prizes.five{grid-template-columns:1fr}.prizes.five .grand{grid-column:auto}}
 </style>
 
 <div class="wrap">
@@ -925,8 +931,8 @@ h1 .amt{display:block;text-decoration:none;color:transparent;background:linear-g
       <div class="scene-in">
         <div class="copy">
           <div class="eyebrow rise">Agency AAM, Agency ACQ + PAM · Dec 4 to Dec 31</div>
-          <h1 id="h1" class="rise d1"><span class="amt">$4,000</span> up for grabs.</h1>
-          <p class="lede rise d2">Two raffles, a prize every business day and a team finale. Close deals, create pipe, and watch the rocket climb.</p>
+          <h1 id="h1" class="rise d1"><span class="amt">$4,200</span> up for grabs.</h1>
+          <p class="lede rise d2">Two raffles and a prize every business day. Close deals, create pipe, and watch the rocket climb.</p>
           <div class="stats rise d3">
             <div class="tile"><div class="k">Closed-won tickets</div><div class="v" id="vTix">0</div></div>
             <div class="tile"><div class="k">Flow tickets</div><div class="v" id="vFlow">0</div></div>
@@ -1010,25 +1016,26 @@ h1 .amt{display:block;text-decoration:none;color:transparent;background:linear-g
 
     <section class="sec" aria-labelledby="hPrize">
       <h2 id="hPrize">What's on the table</h2>
-      <p class="sub">Three ways to win in December: two raffles with four winners each, and a $100 prize every business day from Dec 4 to Dec 21.</p>
+      <p class="sub">Three ways to win in December: two raffles with five winners each, and a $100 prize every business day from Dec 4 to Dec 21.</p>
       <h3 class="pgh">Closed-won raffle <span>1 ticket for every $400 closed-won on a deal</span></h3>
-      <div class="prizes">
-        <div class="pz grand stub"><div class="lab">Grand prize · 1 winner</div><div class="amt">$500</div><div class="sm">Last name out of the drum.</div></div>
+      <div class="prizes five">
+        <div class="pz grand stub"><div class="lab">Grand prize · 1 winner</div><div class="amt">$600</div><div class="sm">Last name out of the drum.</div></div>
         <div class="pz stub"><div class="lab">Winner</div><div class="amt">$300</div><div class="sm">1 of 1</div></div>
-        <div class="pz stub"><div class="lab">Winner</div><div class="amt">$200</div><div class="sm">1 of 2</div></div>
-        <div class="pz stub"><div class="lab">Winner</div><div class="amt">$200</div><div class="sm">2 of 2</div></div>
+        <div class="pz stub"><div class="lab">Winner</div><div class="amt">$200</div><div class="sm">1 of 3</div></div>
+        <div class="pz stub"><div class="lab">Winner</div><div class="amt">$200</div><div class="sm">2 of 3</div></div>
+        <div class="pz stub"><div class="lab">Winner</div><div class="amt">$200</div><div class="sm">3 of 3</div></div>
       </div>
       <h3 class="pgh">Flow raffle <span>1 ticket for every $200 on a deal created and closed in December</span></h3>
-      <div class="prizes">
-        <div class="pz grand stub"><div class="lab">Grand prize · 1 winner</div><div class="amt">$500</div><div class="sm">Last name out of the drum.</div></div>
+      <div class="prizes five">
+        <div class="pz grand stub"><div class="lab">Grand prize · 1 winner</div><div class="amt">$600</div><div class="sm">Last name out of the drum.</div></div>
         <div class="pz stub"><div class="lab">Winner</div><div class="amt">$300</div><div class="sm">1 of 1</div></div>
-        <div class="pz stub"><div class="lab">Winner</div><div class="amt">$200</div><div class="sm">1 of 2</div></div>
-        <div class="pz stub"><div class="lab">Winner</div><div class="amt">$200</div><div class="sm">2 of 2</div></div>
+        <div class="pz stub"><div class="lab">Winner</div><div class="amt">$200</div><div class="sm">1 of 3</div></div>
+        <div class="pz stub"><div class="lab">Winner</div><div class="amt">$200</div><div class="sm">2 of 3</div></div>
+        <div class="pz stub"><div class="lab">Winner</div><div class="amt">$200</div><div class="sm">3 of 3</div></div>
       </div>
-      <h3 class="pgh">12 Days of Christmas <span>Dec 4 to Dec 21 · plus a team finale</span></h3>
-      <div class="prizes two">
+      <h3 class="pgh">12 Days of Christmas <span>Dec 4 to Dec 21</span></h3>
+      <div class="prizes one">
         <div class="pz stub"><div class="lab">Every business day · 12 winners</div><div class="amt">$100</div><div class="sm">Most closed-won dollars each day. One win per rep. A tie goes to whoever got there first.</div></div>
-        <div class="pz grand stub"><div class="lab">Team finale</div><div class="amt">$400</div><div class="sm">The team with the most closed-won in December.</div></div>
       </div>
     </section>
 
@@ -1078,7 +1085,7 @@ h1 .amt{display:block;text-decoration:none;color:transparent;background:linear-g
       <div class="stage" id="stage">
         <div class="stagebg" aria-hidden="true"></div>
         <div class="prizebar" id="prizeBar"></div>
-        <div class="bigbanner" aria-hidden="true">★ GRAND PRIZE ★ <b>$500</b> ★</div>
+        <div class="bigbanner" aria-hidden="true">★ GRAND PRIZE ★ <b>$600</b> ★</div>
         <div class="wheelrow">
           <div class="walt L gone" id="walL" data-pose="idle"><div class="wbub" id="bubL" aria-hidden="true"></div><div class="wfig"></div></div>
         <div class="wheelbox" id="wheelBox">
@@ -1096,7 +1103,7 @@ h1 .amt{display:block;text-decoration:none;color:transparent;background:linear-g
         <p class="pick" id="pick" aria-live="polite"></p>
         <ol class="winners" id="winners"></ol>
         <div class="stagebar">
-          <label class="opt">Prizes per person <select id="capSel"><option value="t" selected>Raffle style: a win pulls 1 ticket</option><option value="1">1 prize each (four different winners)</option><option value="2">Up to 2</option><option value="99">No limit</option></select></label>
+          <label class="opt">Prizes per person <select id="capSel"><option value="t" selected>Raffle style: a win pulls 1 ticket</option><option value="1">1 prize each (five different winners)</option><option value="2">Up to 2</option><option value="99">No limit</option></select></label>
           <button class="btn ghost sm" id="muteBtn" type="button">Sound on</button>
           <button class="btn ghost sm" id="finBtn" type="button" hidden>Replay finale</button>
           <button class="btn ghost sm" id="resetBtn" type="button" hidden>Reset draw</button>
@@ -1107,7 +1114,7 @@ h1 .amt{display:block;text-decoration:none;color:transparent;background:linear-g
       <div class="finale" id="finale" role="dialog" aria-modal="true" aria-label="Draw finale" hidden>
         <div class="fstage" id="fWin">
           <h2 class="fh">Congratulations!</h2>
-          <p class="fsub">to our four winners</p>
+          <p class="fsub">to our five winners</p>
           <div class="fcards" id="fCards"></div>
         </div>
         <div class="fstage" id="fCred" hidden>
@@ -1232,7 +1239,7 @@ var DAYS=[["2026-12-04","Fri"],["2026-12-07","Mon"],["2026-12-08","Tue"],["2026-
 var PAL=[["#19b4cc","#06223a"],["#2b4c92","#ffffff"],["#e9a812","#2b1e00"],["#7ad7e6","#06223a"],["#0a7f95","#ffffff"]];
 var MAXTK=24;
 
-var PRIZES=[200,200,300,500];
+var PRIZES=[200,200,200,300,600];
 var POOLNAME={cw:"Closed-won raffle",flow:"Flow raffle"},POOLSHORT={cw:"closed-won",flow:"flow"};
 var RULE={cw:400,flow:200};
 var state={pool:"cw",P:{},out:{},used:{},winners:[],frozenReps:null,cfg:{closed:0,pending:0,call:0,biz:0,ticket:600,mode:"deal",updatedAt:""},reps:{},deals:{},loaded:{cfg:false,reps:false,deals:false},
@@ -1691,7 +1698,7 @@ function lumiTips(){
   return {
     scene:"Hi, I'm Lumi! Tap me any time and I'll explain what you're looking at. I only repeat what's on the page. I never change a number.",
     org:"Each bar is Q4 closed-won against plan, and the bright slice is December. Right now AAM + ACQ is at "+aam+"% and PAM is at "+pam+"%.",
-    prizes:"Two raffles, four winners each: $"+PRIZES.slice().reverse().join(", $")+". Closed-won earns 1 ticket per $"+RULE.cw+" on a deal. Flow earns 1 ticket per $"+RULE.flow+" on a deal created and closed in December.",
+    prizes:"Two raffles, five winners each: $"+PRIZES.slice().reverse().join(", $")+". Closed-won earns 1 ticket per $"+RULE.cw+" on a deal. Flow earns 1 ticket per $"+RULE.flow+" on a deal created and closed in December.",
     twelve:cur?"Today's contest: "+cur.title+". "+cur.how:"One contest each business day from Dec 4 to Dec 21. The rep with the most closed-won dollars that day wins $100, and a tie goes to whoever got there first. Each rep can win once.",
     goal:"The rocket climbs with December closed-won dollars toward the December plan. So far that's "+money(+f.closed||0)+" of "+money(+f.call||0)+".",
     spif:"These are the tickets earned so far: "+NUM.format(ps.cw)+" closed-won and "+NUM.format(ps.flow)+" flow. Odds are each rep's share of the tickets in that raffle.",
@@ -1998,7 +2005,7 @@ function showFinale(){
   rest.forEach(function(r){var row=el("div","frow");var s=slugOf(r,map);row.style.setProperty("--tc",TEAMLOOK[s]||"#ffd75e");row.appendChild(el("b",null,r.name));row.appendChild(el("small",null,r.tix+(r.tix===1?" ticket":" tickets")));nm.appendChild(row)});
   var total=(state.frozenReps||[]).reduce(function(a,r){return a+r.tix},0);
   $("#fTot").textContent=(state.frozenReps||[]).length+" reps put "+total+" tickets in the "+POOLSHORT[state.pool]+" drum";
-  var fh=$("#fWin .fsub");if(fh)fh.textContent="to our four "+POOLSHORT[state.pool]+" winners";
+  var fh=$("#fWin .fsub");if(fh)fh.textContent="to our five "+POOLSHORT[state.pool]+" winners";
   var fm2=$("#fMsg");if(fm2)fm2.textContent=state.pool==="cw"&&!((state.P.flow||{}).winners||[]).length?"Next up: the flow raffle.":"Thank you for a big December. Keep closing.";
   var dur=Math.max(6,rest.length*.9+3);f.style.setProperty("--cd",dur+"s");
   f.hidden=false;finPhase("fWin");
