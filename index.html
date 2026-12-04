@@ -905,6 +905,31 @@ h1 .amt{display:block;text-decoration:none;color:transparent;background:linear-g
 .prizes.one{grid-template-columns:minmax(0,560px)}
 @media (max-width:900px){.prizes.five{grid-template-columns:1fr 1fr}.prizes.five .grand{grid-column:1/-1}}
 @media (max-width:480px){.prizes.five{grid-template-columns:1fr}.prizes.five .grand{grid-column:auto}}
+
+/* ===== v10 holiday skin (scoped to body.xmas; remove by setting XMAS=false) ===== */
+:root{--pine-a:#a6d0bf;--pine-b:#5d9a8d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pine-a:#2f6d6a;--pine-b:#1b4a56}}
+:root[data-theme="dark"]{--pine-a:#2f6d6a;--pine-b:#1b4a56}
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.snow i{position:absolute;top:-2%;border-radius:50%;background:#fff;box-shadow:0 0 4px rgba(110,140,220,.55);animation:snowfall linear infinite}
+@keyframes snowfall{from{top:-2%;margin-left:0}to{top:100%;margin-left:var(--sw,0px)}}
+.pines{position:absolute;left:0;right:0;bottom:22%;width:100%;height:36%;pointer-events:none}
+.mtn.cap path.snowcap{fill:#fff!important;stroke:#fff;stroke-width:2;stroke-linejoin:round;opacity:.95}
+.xmas .scene{--padt:76px}
+:root[data-theme="dark"] .mtn.cap path.snowcap{fill:#cdd8f8!important;stroke:#cdd8f8;opacity:.4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mtn.cap path.snowcap{fill:#cdd8f8!important;stroke:#cdd8f8;opacity:.4}}
+.garland{position:absolute;left:3%;right:3%;top:0;height:64px;z-index:3;pointer-events:none}
+.garland svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.garland path{fill:none;stroke:rgba(70,90,150,.4);stroke-width:1.3;vector-effect:non-scaling-stroke}
+.bulb{position:absolute;width:8px;height:11px;margin-left:-4px;border-radius:50% 50% 55% 55%;background:var(--bc);box-shadow:0 0 9px 2px var(--bc);opacity:.7;animation:bulbTwk 4.2s ease-in-out infinite;animation-delay:var(--d,0s)}
+.bulb::before{content:"";position:absolute;left:1.5px;top:-3px;width:5px;height:4px;border-radius:1px;background:#6b7aa6}
+@keyframes bulbTwk{0%,100%{opacity:.55}50%{opacity:1}}
+.xmas .scene .replay{top:60px!important}
+.xmas .altcap{bottom:-30px}
+@media (max-width:640px){.xmas .copy{padding-top:116px}.xmas .altcap{bottom:-6px}}
+.xmas .eyebrow::before{content:"❄";margin-right:8px;font-size:1.05em}
+.xmas #twelveSec h2::after{content:" 🎄"}
+@media (prefers-reduced-motion:reduce){.snow i,.bulb{animation:none!important}.snow{display:none}}
 </style>
 
 <div class="wrap">
@@ -1726,12 +1751,13 @@ function lumiSprite(){
 }
 /* Costume layers sit on top of the unchanged Lumi body. Add more campaigns here. */
 var LUMI_COSTUMES={
-  astronaut:'<g class="lumi-costume" data-costume="astronaut"><ellipse cx="50" cy="50" rx="47" ry="46" fill="url(#lumiGlass)" stroke="#9db4e8" stroke-width="2.2"/><path d="M22 28Q30 14 48 12" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" opacity=".85"/><path d="M82 66Q76 80 62 86" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".5"/><rect x="20" y="86" width="60" height="9" rx="4.5" fill="url(#lumiRim)" stroke="#7f8fb5" stroke-width="1.6"/><circle cx="30" cy="90.5" r="1.8" fill="#e65f5f"/><circle cx="70" cy="90.5" r="1.8" fill="#4aa8e6"/><path d="M50 4V-4" stroke="#7f8fb5" stroke-width="2.4" stroke-linecap="round"/><circle cx="50" cy="-6" r="3.4" fill="#ff8a5c" stroke="#7f8fb5" stroke-width="1.4"/></g>'
+  astronaut:'<g class="lumi-costume" data-costume="astronaut"><ellipse cx="50" cy="50" rx="47" ry="46" fill="url(#lumiGlass)" stroke="#9db4e8" stroke-width="2.2"/><path d="M22 28Q30 14 48 12" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" opacity=".85"/><path d="M82 66Q76 80 62 86" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".5"/><rect x="20" y="86" width="60" height="9" rx="4.5" fill="url(#lumiRim)" stroke="#7f8fb5" stroke-width="1.6"/><circle cx="30" cy="90.5" r="1.9" fill="#e5455e"/><circle cx="50" cy="90.5" r="1.9" fill="#fff"/><circle cx="70" cy="90.5" r="1.9" fill="#2fae7a"/><path d="M50 4V-4" stroke="#7f8fb5" stroke-width="2.4" stroke-linecap="round"/><circle cx="50" cy="-6" r="3.6" fill="#e5455e" stroke="#7f8fb5" stroke-width="1.4"/><circle cx="48.9" cy="-7.2" r="1.1" fill="#fff" opacity=".85"/></g>'
 };
 function lumiSvg(cls){
   return '<svg class="lumi '+(cls||"")+'" viewBox="0 0 100 100" data-state="'+LUMI.state+'" aria-hidden="true" focusable="false"><g class="lumi-body"><path class="lumi-shape" d="M50 9C73 7 93 25 92 51C91 76 72 92 49 91C26 90 8 74 9 50C10 27 28 11 50 10Z" fill="url(#lumiBody)" stroke="rgba(112,140,225,.5)" stroke-width="1.6"/><ellipse cx="34" cy="26" rx="17" ry="8.5" fill="url(#lumiSheen)" transform="rotate(-24 34 26)"/><ellipse class="lumi-cheek" cx="24" cy="62" rx="7" ry="4.2" fill="#c8b6ff" opacity=".42"/><ellipse class="lumi-cheek" cx="76" cy="62" rx="7" ry="4.2" fill="#c8b6ff" opacity=".42"/><g class="lumi-eyes"><g class="lumi-eye"><ellipse cx="36" cy="50" rx="7.2" ry="9.8" fill="#15121f"/><ellipse cx="36" cy="55.5" rx="4.9" ry="4.1" fill="url(#lumiIris)" opacity=".85"/><circle cx="33.3" cy="45.4" r="3.1" fill="#fff"/><circle cx="39.3" cy="55.8" r="1.4" fill="#fff" opacity=".9"/></g><g class="lumi-eye"><ellipse cx="64" cy="50" rx="7.2" ry="9.8" fill="#15121f"/><ellipse cx="64" cy="55.5" rx="4.9" ry="4.1" fill="url(#lumiIris)" opacity=".85"/><circle cx="61.3" cy="45.4" r="3.1" fill="#fff"/><circle cx="67.3" cy="55.8" r="1.4" fill="#fff" opacity=".9"/></g></g><g class="lumi-happy"><path d="M29 53q7-10 14 0" stroke="#15121f" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M57 53q7-10 14 0" stroke="#15121f" stroke-width="3.4" fill="none" stroke-linecap="round"/></g><path class="lumi-smile" d="M44 67q6 5 12 0" stroke="#15121f" stroke-width="2.4" fill="none" stroke-linecap="round"/>'+(LUMI_COSTUMES[LUMI_COSTUME]||"")+'</g><g class="lumi-spark"><path d="M86 14l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2z" fill="#b6a2ff"/><path d="M12 28l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" fill="#86b0ff"/><path d="M84 82l1.4 3.6 3.6 1.4-3.6 1.4-1.4 3.6-1.4-3.6-3.6-1.4 3.6-1.4z" fill="#a9c4ff"/></g></svg>';
 }
 function lumiInit(){
+  try{xmasInit()}catch(e){}
   if(document.getElementById("lumi"))return;
   lumiSprite();
   var r=document.createElement("div");r.id="lumi";r.className="lumi-fab"+(LUMI.hid?" away":"");
@@ -1752,6 +1778,64 @@ function lumiInit(){
     if(best&&best!==LUMI.cur){LUMI.cur=best;if(!LUMI.shown[best]&&!LUMI.hid){LUMI.shown[best]=1;clearTimeout(LUMI.d);LUMI.d=setTimeout(function(){if(LUMI.cur===best)lumiSay(best,false)},900)}}
   },{threshold:[0,.15,.3,.5,.75]});
   LUMI_MAP.forEach(function(m){var n=document.querySelector(m[0]);if(n){n.dataset.lumi=m[1];io.observe(n)}});
+}
+
+/* ---------- Holiday skin: decoration only. Set XMAS=false to remove everything below at once. ---------- */
+var XMAS=true;
+function xmasInit(){
+  if(!XMAS||document.body.classList.contains("xmas"))return;
+  var scene=document.getElementById("scene"),sky=scene&&scene.querySelector(".sky");if(!sky)return;
+  document.body.classList.add("xmas");
+  var seed=7,rnd=function(){seed=(seed*16807)%2147483647;return seed/2147483647};
+  var tmp=function(h){var d=document.createElement("div");d.innerHTML=h;return d.firstChild};
+  /* snow-capped peaks, found on the real mountain outlines and clipped to them */
+  [["m1",130,72,1],["m2",205,58,2]].forEach(function(c){
+    var svg=sky.querySelector("svg.mtn."+c[0]),path=svg&&svg.querySelector("path");if(!path||!path.getTotalLength)return;
+    var L=path.getTotalLength(),N=420,pts=[],i,j;for(i=0;i<=N;i++){var p=path.getPointAtLength(L*i/N);pts.push([p.x,p.y])}
+    var peaks=[];
+    for(i=6;i<N-6;i++){var y=pts[i][1];if(y>=c[1])continue;var ok=true;for(j=i-6;j<=i+6;j++){if(j!==i&&pts[j][1]<y){ok=false;break}}
+      if(ok&&(!peaks.length||pts[i][0]-peaks[peaks.length-1][0]>140))peaks.push(pts[i])}
+    var chain=pts.filter(function(q){return q[0]>1&&q[0]<1439});
+    function ym(x){for(var a=1;a<chain.length;a++){if(chain[a][0]>=x){var p0=chain[a-1],p1=chain[a],t=(x-p0[0])/((p1[0]-p0[0])||1);return p0[1]+(p1[1]-p0[1])*t}}return chain[chain.length-1][1]}
+    var d="";
+    peaks.forEach(function(pk){var w=c[3]===1?120:105,x0=pk[0],T=c[2]*.42,top=[],edge=[],k,steps=24;
+      for(k=0;k<=steps;k++){var dx=-w+k*(2*w/steps),x=x0+dx,y=ym(x),bell=Math.pow(Math.cos(Math.PI/2*Math.abs(dx)/w),1.4),wob=.72+.28*Math.sin(k*1.9+x0*.013)+.12*Math.sin(k*4.1);
+        top.push([x,y-1]);edge.push([x,y+T*bell*wob+(k%3===1?4:0)])}
+      d+="M"+top[0][0].toFixed(1)+" "+top[0][1].toFixed(1);for(k=1;k<=steps;k++)d+="L"+top[k][0].toFixed(1)+" "+top[k][1].toFixed(1);
+      for(k=steps;k>=0;k--)d+="L"+edge[k][0].toFixed(1)+" "+edge[k][1].toFixed(1);d+="Z"});
+    if(!d)return;
+    var cap=tmp('<svg class="mtn '+c[0]+' cap" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="capClip'+c[3]+'"><path d="'+path.getAttribute("d")+'"/></clipPath></defs><g clip-path="url(#capClip'+c[3]+')"><path class="snowcap" d="'+d+'"/></g></svg>');
+    svg.parentNode.insertBefore(cap,svg.nextSibling);
+  });
+  /* pines in the mist */
+  var m3=sky.querySelector("svg.mtn.m3");
+  function tree(x,s,o){var h=100*s,w=46*s,y=214,A=y-10*s-h;
+    return '<g opacity="'+o+'"><rect x="'+(x-3*s)+'" y="'+(y-12*s)+'" width="'+(6*s)+'" height="'+(12*s)+'" rx="1" fill="var(--pine-b)"/>'
+     +[[0,.46,.55],[.22,.74,.8],[.46,1,1]].map(function(t){return '<path d="M'+x+' '+(A+h*t[0])+'L'+(x+w*t[2])+' '+(A+h*t[1])+'H'+(x-w*t[2])+'Z" fill="url(#pineG)"/>'}).join("")
+     +'<path d="M'+x+' '+A+'L'+(x+w*.22)+' '+(A+h*.18)+'L'+(x+w*.08)+' '+(A+h*.15)+'L'+x+' '+(A+h*.22)+'L'+(x-w*.1)+' '+(A+h*.15)+'L'+(x-w*.22)+' '+(A+h*.18)+'Z" fill="#fff" opacity=".92"/></g>'}
+  var xs=[[60,1.5,.95],[150,1.1,.8],[240,1.35,.9],[345,.95,.7],[1085,.95,.7],[1185,1.4,.92],[1280,1.1,.8],[1372,1.55,.96]];
+  var pines=tmp('<svg class="pines" viewBox="0 0 1440 220" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><defs><linearGradient id="pineG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--pine-a)"/><stop offset="1" style="stop-color:var(--pine-b)"/></linearGradient></defs>'+xs.map(function(t){return tree(t[0],t[1],t[2])}).join("")+'</svg>');
+  if(m3)m3.parentNode.insertBefore(pines,m3.nextSibling);else sky.appendChild(pines);
+  /* gentle snow */
+  var sn=document.createElement("div");sn.className="snow";sn.setAttribute("aria-hidden","true");
+  for(var i2=0;i2<36;i2++){var f=document.createElement("i"),s=2+rnd()*3;
+    f.style.cssText="left:"+(rnd()*100).toFixed(1)+"%;width:"+s.toFixed(1)+"px;height:"+s.toFixed(1)+"px;animation-duration:"+(15+rnd()*15).toFixed(1)+"s;animation-delay:-"+(rnd()*30).toFixed(1)+"s;opacity:"+(.5+rnd()*.45).toFixed(2)+";--sw:"+(rnd()*50-25).toFixed(0)+"px";sn.appendChild(f)}
+  sky.appendChild(sn);
+  /* string of lights over the hero */
+  var cols=["#e5455e","#f5c04a","#2fae7a","#7fd6e8"],bulbs="",n=0;
+  for(var sw=0;sw<5;sw++){var sx=sw*200;[.14,.38,.62,.86].forEach(function(t){
+    var x=(1-t)*(1-t)*sx+2*(1-t)*t*(sx+100)+t*t*(sx+200),y=(1-t)*(1-t)*4+2*(1-t)*t*58+t*t*4;
+    bulbs+='<i class="bulb" style="left:'+(x/10).toFixed(2)+'%;top:'+(y+1).toFixed(1)+'px;--bc:'+cols[n%4]+';--d:-'+((n%4)*1.05).toFixed(2)+'s"></i>';n++})}
+  var g=tmp('<div class="garland" aria-hidden="true"><svg viewBox="0 0 1000 64" preserveAspectRatio="none"><path d="M0 4Q100 58 200 4Q300 58 400 4Q500 58 600 4Q700 58 800 4Q900 58 1000 4"/></svg>'+bulbs+'</div>');
+  scene.appendChild(g);
+  /* rocket: candy-cane band and a Santa nose */
+  var rk=document.querySelector("#rocket svg"),df=rk&&rk.querySelector("defs");
+  if(rk&&df){
+    df.insertAdjacentHTML("beforeend",'<pattern id="rkCandy" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><rect width="13" height="13" fill="#fff"/><rect width="6.5" height="13" fill="#e5455e"/></pattern><linearGradient id="rkRed" x1="0" x2="1"><stop offset="0" stop-color="#f27a8b"/><stop offset=".45" stop-color="#e5455e"/><stop offset="1" stop-color="#b32a44"/></linearGradient>');
+    var band=rk.querySelector('path[d="M26 150H94V160H26Z"]'),nose=rk.querySelector('path[d^="M60 5C70 15"]');
+    if(band)band.setAttribute("fill","url(#rkCandy)");
+    if(nose){nose.setAttribute("fill","url(#rkRed)");nose.insertAdjacentHTML("afterend",'<rect x="35" y="41" width="50" height="5" rx="2.5" fill="#fff" opacity=".96"/><circle cx="60" cy="6" r="4.8" fill="#fff" stroke="#cfd8ee" stroke-width="1"/>')}
+  }
 }
 
 
