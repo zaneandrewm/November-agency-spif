@@ -955,7 +955,7 @@ h1 .amt{display:block;text-decoration:none;color:transparent;background:linear-g
 
       <div class="scene-in">
         <div class="copy">
-          <div class="eyebrow rise">Agency AAM, Agency ACQ + PAM · Dec 4 to Dec 31</div>
+          <div class="eyebrow rise">Agency AAM, Agency ACQ + PAM · All of December</div>
           <h1 id="h1" class="rise d1"><span class="amt">$4,200</span> up for grabs.</h1>
           <p class="lede rise d2">Two raffles and a prize every business day. Close deals, create pipe, and watch the rocket climb.</p>
           <div class="stats rise d3">
@@ -1041,7 +1041,7 @@ h1 .amt{display:block;text-decoration:none;color:transparent;background:linear-g
 
     <section class="sec" aria-labelledby="hPrize">
       <h2 id="hPrize">What's on the table</h2>
-      <p class="sub">Three ways to win in December: two raffles with five winners each, and a $100 prize every business day from Dec 4 to Dec 21.</p>
+      <p class="sub">Three ways to win in December: two raffles with five winners each, and a $100 prize every business day from Dec 7 to Dec 22.</p>
       <h3 class="pgh">Closed-won raffle <span>1 ticket for every $400 closed-won on a deal</span></h3>
       <div class="prizes five">
         <div class="pz grand stub"><div class="lab">Grand prize · 1 winner</div><div class="amt">$600</div><div class="sm">Last name out of the drum.</div></div>
@@ -1058,7 +1058,7 @@ h1 .amt{display:block;text-decoration:none;color:transparent;background:linear-g
         <div class="pz stub"><div class="lab">Winner</div><div class="amt">$200</div><div class="sm">2 of 3</div></div>
         <div class="pz stub"><div class="lab">Winner</div><div class="amt">$200</div><div class="sm">3 of 3</div></div>
       </div>
-      <h3 class="pgh">12 Days of Christmas <span>Dec 4 to Dec 21</span></h3>
+      <h3 class="pgh">12 Days of Christmas <span>Dec 7 to Dec 22</span></h3>
       <div class="prizes one">
         <div class="pz stub"><div class="lab">Every business day · 12 winners</div><div class="amt">$100</div><div class="sm">Most closed-won dollars each day. One win per rep. A tie goes to whoever got there first.</div></div>
       </div>
@@ -1171,7 +1171,7 @@ h1 .amt{display:block;text-decoration:none;color:transparent;background:linear-g
       <div class="how">
         <div class="hstep s1"><span class="big" aria-hidden="true">1</span><span class="ic" aria-hidden="true">💼</span><h3>Close a deal</h3><p>Every $400 in closed-won revenue on a single deal earns 1 closed-won ticket. A $1,200 deal is 3 tickets.</p></div>
         <div class="hstep s2"><span class="big" aria-hidden="true">2</span><span class="ic" aria-hidden="true">🌊</span><h3>Create it and close it</h3><p>If the deal was created and closed in December, every $200 also earns a flow ticket. A $600 deal is 3 flow tickets, on top of its closed-won ticket.</p></div>
-        <div class="hstep s3"><span class="big" aria-hidden="true">3</span><span class="ic" aria-hidden="true">🎄</span><h3>Show up every day</h3><p>Top the day for $100 with the most closed-won dollars, <b>Dec 4 to Dec 21</b>. Both raffles are drawn live in the first week of January.</p></div>
+        <div class="hstep s3"><span class="big" aria-hidden="true">3</span><span class="ic" aria-hidden="true">🎄</span><h3>Show up every day</h3><p>Top the day for $100 with the most closed-won dollars, <b>Dec 7 to Dec 22</b>. Both raffles are drawn live in the first week of January.</p></div>
       </div>
     </section>
 
@@ -1260,7 +1260,7 @@ var NUM=new Intl.NumberFormat("en-US");
 var TZ="America/Chicago";
 var reduce=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
 var END=Date.UTC(2027,0,1,5,59,59); /* Thu Dec 31, 11:59:59 PM CST */
-var DAYS=[["2026-12-04","Fri"],["2026-12-07","Mon"],["2026-12-08","Tue"],["2026-12-09","Wed"],["2026-12-10","Thu"],["2026-12-11","Fri"],["2026-12-14","Mon"],["2026-12-15","Tue"],["2026-12-16","Wed"],["2026-12-17","Thu"],["2026-12-18","Fri"],["2026-12-21","Mon"]];
+var DAYS=[["2026-12-07","Mon"],["2026-12-08","Tue"],["2026-12-09","Wed"],["2026-12-10","Thu"],["2026-12-11","Fri"],["2026-12-14","Mon"],["2026-12-15","Tue"],["2026-12-16","Wed"],["2026-12-17","Thu"],["2026-12-18","Fri"],["2026-12-21","Mon"],["2026-12-22","Tue"]];
 var PAL=[["#19b4cc","#06223a"],["#2b4c92","#ffffff"],["#e9a812","#2b1e00"],["#7ad7e6","#06223a"],["#0a7f95","#ffffff"]];
 var MAXTK=24;
 
@@ -1724,7 +1724,7 @@ function lumiTips(){
     scene:"Hi, I'm Lumi! Tap me any time and I'll explain what you're looking at. I only repeat what's on the page. I never change a number.",
     org:"Each bar is Q4 closed-won against plan, and the bright slice is December. Right now AAM + ACQ is at "+aam+"% and PAM is at "+pam+"%.",
     prizes:"Two raffles, five winners each: $"+PRIZES.slice().reverse().join(", $")+". Closed-won earns 1 ticket per $"+RULE.cw+" on a deal. Flow earns 1 ticket per $"+RULE.flow+" on a deal created and closed in December.",
-    twelve:cur?"Today's contest: "+cur.title+". "+cur.how:"One contest each business day from Dec 4 to Dec 21. The rep with the most closed-won dollars that day wins $100, and a tie goes to whoever got there first. Each rep can win once.",
+    twelve:cur?"Today's contest: "+cur.title+". "+cur.how:"One contest each business day from Dec 7 to Dec 22. The rep with the most closed-won dollars that day wins $100, and a tie goes to whoever got there first. Each rep can win once.",
     goal:"The rocket climbs with December closed-won dollars toward the December plan. So far that's "+money(+f.closed||0)+" of "+money(+f.call||0)+".",
     spif:"These are the tickets earned so far: "+NUM.format(ps.cw)+" closed-won and "+NUM.format(ps.flow)+" flow. Odds are each rep's share of the tickets in that raffle.",
     board:"Tap a rep to see the deals behind their tickets. Use the tabs to switch between the two raffles.",
